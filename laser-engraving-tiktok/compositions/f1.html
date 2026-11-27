@@ -1,0 +1,160 @@
+<!-- STEP 4 - F1 RED-LIGHT PREVIEW (39.00-45.10).
+     VO: "Step four. Press F1 for the red light preview, and line up exactly where it will mark." -->
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .hdr {
+      position: absolute;
+      left: 0;
+      top: 300px;
+      width: 1080px;
+      display: flex;
+      justify-content: center;
+    }
+    .hdr-in {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      padding: 14px 28px 14px 14px;
+      border-radius: 22px;
+      background: rgba(12, 12, 14, 0.88);
+    }
+    .hdr-step {
+      padding: 8px 18px;
+      border-radius: 14px;
+      background: #ff3b30;
+      color: #fff;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 34px;
+      letter-spacing: 0.06em;
+    }
+    .hdr-title {
+      color: #fff;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 44px;
+    }
+    #f1-key {
+      position: absolute;
+      left: 420px;
+      top: 470px;
+      width: 240px;
+      height: 250px;
+    }
+    .key-base {
+      position: absolute;
+      left: 0;
+      top: 18px;
+      width: 240px;
+      height: 232px;
+      border-radius: 34px;
+      background: #8d8f96;
+    }
+    .key-top {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 240px;
+      height: 232px;
+      border-radius: 34px;
+      background: linear-gradient(180deg, #ffffff 0%, #d9dbe0 100%);
+      border: 3px solid #b9bcc4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 104px;
+      color: #1b1b1f;
+    }
+    #f1-keylab {
+      position: absolute;
+      left: 0;
+      top: 750px;
+      width: 1080px;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 46px;
+      color: #fff;
+      text-shadow: 0 4px 0 rgba(0, 0, 0, 0.55), 0 0 20px rgba(0, 0, 0, 0.6);
+    }
+    #f1-keylab i {
+      font-style: normal;
+      color: #ff5a4f;
+    }
+    #f1-box {
+      position: absolute;
+      left: 290px;
+      top: 600px;
+      width: 500px;
+      height: 420px;
+    }
+    #f1-box svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 500px;
+      height: 420px;
+      overflow: visible;
+    }
+    #f1-line {
+      position: absolute;
+      left: 0;
+      top: 470px;
+      width: 1080px;
+      display: flex;
+      justify-content: center;
+    }
+    #f1-line span {
+      padding: 12px 24px;
+      border-radius: 16px;
+      background: rgba(12, 12, 14, 0.88);
+      border: 4px solid #ff3b30;
+      color: #fff;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 40px;
+    }
+  </style>
+  <div id="root" data-composition-id="f1" data-width="1080" data-height="1920">
+    <div class="hdr" id="f1-hdr">
+      <div class="hdr-in"><span class="hdr-step">STEP 4</span><span class="hdr-title">RED-LIGHT PREVIEW</span></div>
+    </div>
+    <div id="f1-key">
+      <div class="key-base"></div>
+      <div class="key-top" id="f1-keytop">F1</div>
+    </div>
+    <div id="f1-keylab"><i>F1</i> = LIGHT (no burn)</div>
+    <div id="f1-box" data-layout-ignore>
+      <svg viewBox="0 0 500 420" aria-hidden="true">
+        <rect x="6" y="6" width="488" height="408" rx="26" fill="none" stroke="#ff3b30" stroke-width="10" stroke-dasharray="30 16" />
+      </svg>
+    </div>
+    <div id="f1-line"><span>LINE IT UP</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#f1-hdr .hdr-in",
+      { y: -30, opacity: 0, filter: "blur(8px)" },
+      { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" },
+      0.1,
+    );
+    // "Press F1" (1.40, F1 at 1.62): key lands, then is pressed
+    tl.fromTo("#f1-key", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 1.25);
+    tl.to("#f1-keytop", { y: 16, duration: 0.07, ease: "power2.in" }, 1.6);
+    tl.to("#f1-keytop", { y: 0, duration: 0.14, ease: "power2.out" }, 1.72);
+    tl.fromTo("#f1-keylab", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 1.75);
+    tl.to(["#f1-key", "#f1-keylab", "#f1-hdr .hdr-in"], { opacity: 0, duration: 0.18, ease: "power2.in" }, 3.25);
+    // Cut to the tray (2.20): red dashed preview frame wipes on, then "line it up"
+    tl.fromTo("#f1-box", { opacity: 0, clipPath: "inset(0% 100% 0% 0%)" }, { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "power2.inOut" }, 3.35);
+    tl.fromTo("#f1-line span", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 3.95);
+    tl.to(["#f1-box", "#f1-line span"], { opacity: 0, duration: 0.18, ease: "power2.in" }, 5.88);
+    window.__timelines["f1"] = tl;
+  </script>
+</template>

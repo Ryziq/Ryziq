@@ -1,0 +1,170 @@
+<!-- STEP 1 - AI SKETCH (10.54-16.40). 0-4.0 s: full-frame card PHOTO -> AI -> LINE SKETCH,
+     then the real footage of the sketch in Illustrator plays under the header.
+     VO: "Step one. Take a photo, and let AI turn it into a clean, black and white line sketch."
+     To use your real photo: save it as assets/stills/photo.jpg and change #ai-photo's src. -->
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #ai-card {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(120% 70% at 50% 40%, #24242a 0%, #0d0d10 70%);
+    }
+    .hdr {
+      position: absolute;
+      left: 0;
+      top: 300px;
+      width: 1080px;
+      display: flex;
+      justify-content: center;
+    }
+    .hdr-in {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      padding: 14px 28px 14px 14px;
+      border-radius: 22px;
+      background: rgba(12, 12, 14, 0.88);
+    }
+    .hdr-step {
+      padding: 8px 18px;
+      border-radius: 14px;
+      background: #ff3b30;
+      color: #fff;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 34px;
+      letter-spacing: 0.06em;
+    }
+    .hdr-title {
+      color: #fff;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 44px;
+    }
+    .ai-frame {
+      position: absolute;
+      top: 500px;
+      width: 330px;
+      height: 440px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+    .ai-frame img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 330px;
+      height: 440px;
+      object-fit: cover;
+    }
+    #ai-left {
+      left: 150px;
+    }
+    #ai-right {
+      left: 600px;
+    }
+    .ai-label {
+      position: absolute;
+      top: 965px;
+      width: 330px;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 32px;
+      letter-spacing: 0.06em;
+      color: #fff;
+    }
+    #ai-label-l {
+      left: 150px;
+    }
+    #ai-label-r {
+      left: 600px;
+      color: #ffc83d;
+    }
+    #ai-reveal {
+      position: absolute;
+      inset: 0;
+    }
+    #ai-scan {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 330px;
+      height: 6px;
+      background: #ffc83d;
+      box-shadow: 0 0 22px 6px rgba(255, 200, 61, 0.8);
+    }
+    #ai-arrow {
+      position: absolute;
+      left: 480px;
+      top: 660px;
+      width: 120px;
+      height: 120px;
+    }
+    #ai-badge {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 120px;
+      height: 120px;
+      border-radius: 60px;
+      background: #ffc83d;
+      color: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 46px;
+      box-shadow: 0 0 0 8px rgba(255, 200, 61, 0.25);
+    }
+  </style>
+  <div id="root" data-composition-id="ai" data-width="1080" data-height="1920">
+    <div id="ai-card">
+      <div class="ai-frame" id="ai-left">
+        <img id="ai-photo" src="assets/stills/photo_placeholder.svg" alt="" />
+      </div>
+      <div class="ai-frame" id="ai-right">
+        <div id="ai-reveal">
+          <img src="assets/stills/sketch_crop.jpg" alt="" />
+        </div>
+        <div id="ai-scan"></div>
+      </div>
+      <div class="ai-label" id="ai-label-l">PHOTO</div>
+      <div class="ai-label" id="ai-label-r">LINE SKETCH</div>
+      <div id="ai-arrow"><div id="ai-badge">AI</div></div>
+    </div>
+    <div class="hdr" id="ai-hdr">
+      <div class="hdr-in"><span class="hdr-step">STEP 1</span><span class="hdr-title">AI LINE SKETCH</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#ai-hdr .hdr-in",
+      { y: -30, opacity: 0, filter: "blur(8px)" },
+      { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" },
+      0.12,
+    );
+    // "take a photo"
+    tl.fromTo("#ai-left", { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.5, ease: "expo.out" }, 0.55);
+    tl.fromTo("#ai-label-l", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 0.75);
+    // "and let AI"
+    tl.fromTo("#ai-badge", { scale: 0, rotation: -30 }, { scale: 1, rotation: 0, duration: 0.45, ease: "back.out(1.8)" }, 1.62);
+    tl.fromTo("#ai-right", { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, 1.85);
+    // "...turn it into a clean line sketch": scan reveals the sketch top to bottom
+    tl.fromTo("#ai-reveal", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "none" }, 2.0);
+    tl.fromTo("#ai-scan", { y: 0 }, { y: 434, duration: 1.4, ease: "none" }, 2.0);
+    tl.to("#ai-scan", { opacity: 0, duration: 0.15 }, 3.4);
+    tl.fromTo("#ai-label-r", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 3.3);
+    // Card out (blur swap) -> real footage underneath
+    tl.to("#ai-card", { opacity: 0, filter: "blur(12px)", duration: 0.2, ease: "power2.in" }, 3.82);
+    tl.to("#ai-hdr .hdr-in", { opacity: 0, duration: 0.2, ease: "power2.in" }, 5.62);
+    window.__timelines["ai"] = tl;
+  </script>
+</template>

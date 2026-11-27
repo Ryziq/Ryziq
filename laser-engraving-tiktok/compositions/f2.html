@@ -1,0 +1,142 @@
+<!-- F2 MARK (45.10-52.60). The payoff: real laser footage + its own sound after the VO.
+     VO: "Looks good? Press F2... and let the laser do the work." -->
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #f2-key {
+      position: absolute;
+      left: 420px;
+      top: 470px;
+      width: 240px;
+      height: 250px;
+    }
+    .key-base {
+      position: absolute;
+      left: 0;
+      top: 18px;
+      width: 240px;
+      height: 232px;
+      border-radius: 34px;
+      background: #8a1f19;
+    }
+    .key-top {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 240px;
+      height: 232px;
+      border-radius: 34px;
+      background: linear-gradient(180deg, #ff6a5f 0%, #ff3b30 100%);
+      border: 3px solid #c92a21;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 104px;
+      color: #ffffff;
+    }
+    #f2-keylab {
+      position: absolute;
+      left: 0;
+      top: 750px;
+      width: 1080px;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 46px;
+      color: #fff;
+      text-shadow: 0 4px 0 rgba(0, 0, 0, 0.55), 0 0 20px rgba(0, 0, 0, 0.6);
+    }
+    #f2-keylab i {
+      font-style: normal;
+      color: #ff5a4f;
+    }
+    #f2-flash {
+      position: absolute;
+      inset: 0;
+      background: #ff3b30;
+      opacity: 0;
+    }
+    #f2-prog {
+      position: absolute;
+      left: 190px;
+      top: 320px;
+      width: 690px;
+      height: 120px;
+      padding: 18px 26px;
+      border-radius: 22px;
+      background: rgba(12, 12, 14, 0.88);
+    }
+    #f2-prog-txt {
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 34px;
+      color: #fff;
+    }
+    #f2-prog-done {
+      opacity: 0;
+      position: absolute;
+      left: 26px;
+      top: 18px;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 34px;
+      color: #ffc83d;
+    }
+    #f2-track {
+      position: absolute;
+      left: 26px;
+      top: 72px;
+      width: 638px;
+      height: 18px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+    }
+    #f2-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 638px;
+      height: 18px;
+      border-radius: 9px;
+      background: linear-gradient(90deg, #ff3b30, #ffc83d);
+    }
+  </style>
+  <div id="root" data-composition-id="f2" data-width="1080" data-height="1920">
+    <div id="f2-flash"></div>
+    <div id="f2-key">
+      <div class="key-base"></div>
+      <div class="key-top" id="f2-keytop">F2</div>
+    </div>
+    <div id="f2-keylab"><i>F2</i> = MARK (laser fires)</div>
+    <div id="f2-prog" data-layout-allow-overlap>
+      <div id="f2-prog-txt">F2 &middot; MARKING...</div>
+      <div id="f2-prog-done">DONE!</div>
+      <div id="f2-track"><div id="f2-fill"></div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // "Looks good? Press F2" (F2 word at 1.00)
+    tl.fromTo("#f2-key", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 0.55);
+    tl.to("#f2-keytop", { y: 16, duration: 0.07, ease: "power2.in" }, 0.98);
+    tl.to("#f2-keytop", { y: 0, duration: 0.14, ease: "power2.out" }, 1.1);
+    tl.fromTo("#f2-keylab", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 1.12);
+    tl.to("#f2-key", { opacity: 0, duration: 0.16, ease: "power2.in" }, 1.86);
+    tl.to("#f2-keylab", { opacity: 0, duration: 0.16, ease: "power2.in" }, 2.45);
+    // Laser fires on the cut (2.00): red flash, then the marking bar fills in real time
+    tl.set("#f2-flash", { opacity: 0.42 }, 2.0);
+    tl.to("#f2-flash", { opacity: 0, duration: 0.35, ease: "power2.out" }, 2.0);
+    tl.fromTo("#f2-prog", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 2.5);
+    tl.fromTo("#f2-fill", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 4.8, ease: "none" }, 2.2);
+    tl.set("#f2-prog-txt", { opacity: 0 }, 7.0);
+    tl.set("#f2-prog-done", { opacity: 1 }, 7.0);
+    tl.to("#f2-prog", { opacity: 0, duration: 0.15, ease: "power2.in" }, 7.33);
+    window.__timelines["f2"] = tl;
+  </script>
+</template>

@@ -1,0 +1,103 @@
+<!-- RESULT + RECAP + CTA (52.60-60.80).
+     VO: "And that's it. From a photo, to a laser engraved brass tray."
+         "Would you engrave your own photo? Tell me in the comments!" -->
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #rs-scrim {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 900px;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.45) 60%, rgba(0, 0, 0, 0) 100%);
+    }
+    #rs-head {
+      position: absolute;
+      left: 0;
+      top: 340px;
+      width: 1080px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 26px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 104px;
+      line-height: 1;
+      color: #fff;
+      text-shadow: 0 8px 0 rgba(0, 0, 0, 0.45);
+    }
+    #rs-w2 {
+      color: #ff3b30;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+    }
+    #rs-w3 {
+      color: #ffc83d;
+      text-shadow: 0 8px 0 rgba(0, 0, 0, 0.45), 0 0 40px rgba(255, 170, 40, 0.45);
+    }
+    .rs-row {
+      position: absolute;
+      left: 150px;
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      padding: 12px 24px 12px 12px;
+      border-radius: 18px;
+      background: rgba(12, 12, 14, 0.86);
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 36px;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .rs-row b {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: #ffc83d;
+      color: #111;
+      font-weight: 900;
+    }
+    #rs-r1 {
+      top: 320px;
+    }
+    #rs-r2 {
+      top: 410px;
+    }
+    #rs-r3 {
+      top: 500px;
+    }
+    #rs-r4 {
+      top: 590px;
+    }
+  </style>
+  <div id="root" data-composition-id="result" data-width="1080" data-height="1920">
+    <div id="rs-scrim"></div>
+    <div id="rs-head">
+      <span id="rs-w1">PHOTO</span><span id="rs-w2">&rarr;</span><span id="rs-w3">BRASS</span>
+    </div>
+    <div class="rs-row" id="rs-r1"><b>1</b>AI line sketch</div>
+    <div class="rs-row" id="rs-r2"><b>2</b>Image Trace &rarr; .SVG</div>
+    <div class="rs-row" id="rs-r3"><b>3</b>Import into EzCad</div>
+    <div class="rs-row" id="rs-r4"><b>4</b>F1 preview &rarr; F2 mark</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#rs-scrim", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.9);
+    // "from a photo" (1.61) -> "to a laser engraved brass tray" (brass at 3.33)
+    tl.fromTo("#rs-w1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 1.58);
+    tl.fromTo("#rs-w2", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.3, ease: "expo.out" }, 2.3);
+    tl.fromTo("#rs-w3", { opacity: 0, scale: 1.4, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 3.3);
+    tl.to("#rs-head", { opacity: 0, y: -20, duration: 0.2, ease: "power2.in" }, 3.8);
+    // Cut to the final photo (4.00): recap, one row per step
+    tl.fromTo(".rs-row", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out", stagger: 0.3 }, 4.2);
+    window.__timelines["result"] = tl;
+  </script>
+</template>

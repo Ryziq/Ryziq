@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="880" viewBox="0 0 660 880">
+  <!-- Placeholder. Replace with the original photo: save it as assets/stills/photo.jpg
+       and change the src in compositions/ai.html. -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fb3d5"/>
+      <stop offset="0.55" stop-color="#cfe3ef"/>
+      <stop offset="0.56" stop-color="#e8d9b5"/>
+      <stop offset="1" stop-color="#d4be8c"/>
+    </linearGradient>
+  </defs>
+  <rect width="660" height="880" fill="url(#g)"/>
+  <g fill="#3a4a58" opacity="0.85">
+    <circle cx="330" cy="300" r="62"/>
+    <path d="M230 470 Q330 400 430 470 L450 700 L210 700 Z"/>
+    <rect x="250" y="690" width="60" height="110" rx="20"/>
+    <rect x="350" y="690" width="60" height="110" rx="20"/>
+  </g>
+  <rect x="150" y="60" width="360" height="64" rx="32" fill="#000" opacity="0.55"/>
+  <text x="330" y="103" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="30" fill="#fff">YOUR PHOTO HERE</text>
+</svg>

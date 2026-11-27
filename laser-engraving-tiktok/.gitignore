@@ -1,0 +1,10 @@
+# Regenerable from the raw footage with tools/prepare_clips.sh (75 MB)
+assets/clips/
+# Rendered previews / finals (share them, don't commit them)
+preview/*.mp4
+*.mp4
+!assets/**/*.mp4
+# HyperFrames working files
+.hyperframes/
+node_modules/
+__pycache__/

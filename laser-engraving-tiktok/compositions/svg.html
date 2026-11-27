@@ -1,0 +1,120 @@
+<!-- SAVE AS SVG (24.40-29.55).
+     VO: "Then, save it as an SVG, so the laser reads clean vector lines." -->
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .hdr {
+      position: absolute;
+      left: 0;
+      top: 300px;
+      width: 1080px;
+      display: flex;
+      justify-content: center;
+    }
+    .hdr-in {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      padding: 14px 28px 14px 14px;
+      border-radius: 22px;
+      background: rgba(12, 12, 14, 0.88);
+    }
+    .hdr-step {
+      padding: 8px 18px;
+      border-radius: 14px;
+      background: #ff3b30;
+      color: #fff;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 34px;
+      letter-spacing: 0.06em;
+    }
+    .hdr-title {
+      color: #fff;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 44px;
+    }
+    #sv-file {
+      position: absolute;
+      left: 0;
+      top: 640px;
+      width: 1080px;
+      height: 150px;
+    }
+    .sv-chip {
+      position: absolute;
+      left: 290px;
+      top: 0;
+      width: 500px;
+      height: 130px;
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 54px;
+    }
+    #sv-png {
+      background: #f1f1f1;
+      color: #333;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+    }
+    #sv-svg {
+      opacity: 0;
+      background: #ffc83d;
+      color: #111;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45), 0 0 40px rgba(255, 200, 61, 0.45);
+    }
+    #sv-vec {
+      position: absolute;
+      left: 0;
+      top: 830px;
+      width: 1080px;
+      display: flex;
+      justify-content: center;
+    }
+    #sv-vec span {
+      padding: 12px 24px;
+      border-radius: 16px;
+      background: rgba(12, 12, 14, 0.88);
+      border: 4px solid #ffc83d;
+      color: #fff;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 38px;
+    }
+  </style>
+  <div id="root" data-composition-id="svg" data-width="1080" data-height="1920">
+    <div class="hdr" id="sv-hdr">
+      <div class="hdr-in"><span class="hdr-step">EXPORT</span><span class="hdr-title">SAVE AS .SVG</span></div>
+    </div>
+    <div id="sv-file" data-layout-allow-overlap>
+      <div class="sv-chip" id="sv-png">sketch.png</div>
+      <div class="sv-chip" id="sv-svg">sketch.SVG</div>
+    </div>
+    <div id="sv-vec"><span>VECTOR = CLEAN LINES</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#sv-hdr .hdr-in",
+      { y: -30, opacity: 0, filter: "blur(8px)" },
+      { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" },
+      0.1,
+    );
+    tl.fromTo("#sv-png", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 0.55);
+    // "...as an SVG" (1.18): the file flips to .SVG
+    tl.to("#sv-png", { rotationX: 90, opacity: 0, duration: 0.14, ease: "power3.in" }, 1.06);
+    tl.fromTo("#sv-svg", { rotationX: -90, opacity: 0 }, { rotationX: 0, opacity: 1, duration: 0.3, ease: "back.out(1.6)" }, 1.2);
+    // "clean vector lines" (3.6)
+    tl.fromTo("#sv-vec span", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 3.6);
+    tl.to(["#sv-file", "#sv-vec", "#sv-hdr .hdr-in"], { opacity: 0, duration: 0.2, ease: "power2.in" }, 4.93);
+    window.__timelines["svg"] = tl;
+  </script>
+</template>
