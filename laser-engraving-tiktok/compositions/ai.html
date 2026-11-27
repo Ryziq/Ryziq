@@ -31,7 +31,7 @@
     .beat { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; }
     /* beat 1: phone */
     #ai-phone { position: absolute; left: 380px; top: 430px; width: 320px; height: 560px; border-radius: 44px; background: #111; border: 10px solid #2c2c33; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); }
-    #ai-phone img { position: absolute; left: 0; top: 0; width: 300px; height: 540px; object-fit: cover; }
+    #ai-phone img { position: absolute; left: -237px; top: -324px; width: 648px; height: 864px; }  /* crop in on the person */
     #ai-flash { position: absolute; left: 380px; top: 430px; width: 320px; height: 560px; border-radius: 44px; background: #fff; opacity: 0; }
     .tip { position: absolute; left: 120px; display: inline-flex; align-items: center; gap: 12px; padding: 10px 20px; border-radius: 14px; background: rgba(12, 12, 14, 0.9); border: 3px solid #ffc83d; color: #fff; font-family: "Inter", sans-serif; font-weight: 900; font-size: 30px; opacity: 0; }
     .tip b { width: 26px; height: 26px; border-radius: 13px; background: #ffc83d; }
@@ -42,13 +42,14 @@
     #ai-chat-h i { font-style: normal; background: linear-gradient(90deg, #6ea8ff, #c38cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
     #ai-free { position: absolute; left: 30px; top: 92px; padding: 6px 14px; border-radius: 10px; background: #2f8f5b; color: #fff; font-family: "Inter", sans-serif; font-weight: 900; font-size: 28px; opacity: 0; }
     #ai-up { position: absolute; right: 30px; top: 150px; width: 170px; height: 230px; border-radius: 18px; overflow: hidden; border: 3px solid #555; opacity: 0; }
-    #ai-up img { width: 170px; height: 230px; object-fit: cover; }
+    #ai-up img { width: 170px; height: 230px; object-fit: cover; object-position: 62% 60%; }
     #ai-prompt { position: absolute; left: 30px; top: 400px; width: 670px; min-height: 130px; padding: 18px 22px; border-radius: 20px; background: #2a2a33; font-family: "Inter", sans-serif; font-weight: 700; font-size: 30px; line-height: 1.3; color: #fff; }
     #ai-prompt .w { opacity: 0; }
     #ai-prompt-lab { position: absolute; left: 30px; top: 352px; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 28px; color: #9aa0ad; }
     /* beat 3: before / after */
     .ba { position: absolute; top: 490px; width: 310px; height: 420px; border-radius: 22px; overflow: hidden; background: #fff; }
     .ba img { width: 310px; height: 420px; object-fit: cover; }
+    #ai-b img { position: absolute; left: -205px; top: -343px; width: 597px; height: 796px; }  /* same framing as the sketch */
     #ai-b { left: 140px; } #ai-a { left: 570px; }
     .ba-lab { position: absolute; top: 425px; width: 310px; text-align: center; font-family: "Inter", sans-serif; font-weight: 900; font-size: 28px; }
     #ai-bl { left: 140px; color: #ff6a5f; } #ai-al { left: 570px; color: #ffc83d; }
@@ -65,7 +66,7 @@
   <div id="root" data-composition-id="ai" data-width="1080" data-height="1920">
     <div id="ai-bg"></div>
     <div class="beat" id="b1">
-      <div id="ai-phone"><img src="assets/stills/photo_placeholder.svg" alt="" /></div>
+      <div id="ai-phone"><img src="assets/stills/photo_original.jpg" alt="" /></div>
       <div id="ai-flash"></div>
       <div class="tip" id="ai-t1"><b></b>Subjek jelas</div>
       <div class="tip" id="ai-t2"><b></b>Cahaya cukup</div>
@@ -74,13 +75,13 @@
       <div id="ai-chat">
         <div id="ai-chat-h"><i>Google Gemini</i></div>
         <div id="ai-free">AKAUN PERCUMA</div>
-        <div id="ai-up"><img src="assets/stills/photo_placeholder.svg" alt="" /></div>
+        <div id="ai-up"><img src="assets/stills/photo_original.jpg" alt="" /></div>
         <div id="ai-prompt-lab">PROMPT</div>
         <div id="ai-prompt"><span class="w">Tukarkan </span><span class="w">gambar </span><span class="w">ni </span><span class="w">jadi </span><span class="w">sketch </span><span class="w">line </span><span class="w">hitam </span><span class="w">putih, </span><span class="w">dan </span><span class="w">buang </span><span class="w">background.</span></div>
       </div>
     </div>
     <div class="beat" id="b3">
-      <div class="ba" id="ai-b"><img src="assets/stills/photo_placeholder.svg" alt="" /></div>
+      <div class="ba" id="ai-b"><img src="assets/stills/photo_original.jpg" alt="" /></div>
       <div id="ai-x"></div>
       <div id="ai-arrow">&rarr;</div>
       <div class="ba" id="ai-a"><img src="assets/stills/sketch_crop.jpg" alt="" /></div>

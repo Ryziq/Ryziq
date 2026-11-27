@@ -53,6 +53,20 @@
       background: #ff3b30;
       box-shadow: 0 0 24px #ff3b30, 0 0 6px #fff;
     }
+    #hk-photo {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+    }
+    #hk-photo img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+      object-position: 60% 50%;
+    }
     #hk-scan {
       position: absolute;
       left: 0;
@@ -71,6 +85,7 @@
     }
   </style>
   <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-photo"><img src="assets/stills/photo_original.jpg" alt="" /></div>
     <div id="hk-scrim"></div>
     <div id="hk-scan"></div>
     <div id="hk-flash"></div>
@@ -88,9 +103,12 @@
     const tl = gsap.timeline({ paused: true });
     // Headline A is on screen from frame 0 (thumbnail), no fade-in.
     tl.set("#hk-underline", { scaleX: 0, transformOrigin: "0% 50%" }, 0);
-    // Laser scan line sweeps the traced sketch (0.60-2.10)
-    tl.set("#hk-scan", { opacity: 1, y: 700 }, 0.6);
-    tl.fromTo("#hk-scan", { y: 700 }, { y: 1500, duration: 1.45, ease: "none" }, 0.6);
+    // 0.60-2.10: the ORIGINAL photo; a laser scan line wipes it away to reveal the AI sketch underneath
+    tl.set("#hk-photo", { opacity: 1 }, 0.6);
+    tl.fromTo("#hk-photo", { clipPath: "inset(0% 0% 0% 0%)" }, { clipPath: "inset(100% 0% 0% 0%)", duration: 1.0, ease: "power1.inOut" }, 0.95);
+    tl.set("#hk-scan", { opacity: 1, y: 0 }, 0.95);
+    tl.fromTo("#hk-scan", { y: 0 }, { y: 1916, duration: 1.0, ease: "power1.inOut" }, 0.95);
+    tl.set("#hk-photo", { opacity: 0 }, 2.08);
     tl.set("#hk-scan", { opacity: 0 }, 2.08);
     // Laser fires: flash + headline rolls to B (slot-machine swap)
     tl.set("#hk-flash", { opacity: 0.55 }, 2.1);

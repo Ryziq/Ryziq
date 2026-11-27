@@ -76,7 +76,7 @@ Masa tepat setiap shot dan cue ada dalam `tools/timeline.json` (dijana). Ringkas
 ## 5. Perlu kau semak
 
 1. **"BMIM, FTKIP, UTeM"** dalam sari kata intro: Whisper dengar "MIM FTK-18 UTeM". Aku anggap "FTK-18" tu sebenarnya **FTKIP** (fakulti dalam video lecturer). Betulkan kalau salah.
-2. **Gambar asal** (sebelum AI) dan **screenshot Gemini** kalau ada, supaya kad Langkah 1 guna gambar sebenar (sekarang placeholder).
+2. **Gambar asal dah dimasukkan** (muka di-blur): dalam hook (gambar asal → scan laser → lakaran) dan Langkah 1 (phone, Gemini, sebelum/selepas). Kalau ada screenshot Gemini sebenar, boleh hantar.
 3. Suara AI ni **lesen CC-BY-NC-4.0** (bukan komersial). Okay untuk assignment, bukan untuk iklan berbayar.
 4. Muzik: tambah dalam app TikTok (~10–15% volume).
 
