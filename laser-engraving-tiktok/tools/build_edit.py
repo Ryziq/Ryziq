@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build index.html and compositions/*.html from tools/edl.py (version 2, voice-clocked).
 
-Run from anywhere:  python3 tools/build_edit.py
+Run from anywhere:  python3 tools/build_edit.py            (preview: badge + section/SFX labels)
+                    python3 tools/build_edit.py --final    (final: no preview labels)
 Needs: assets/clips/<shot>.mp4 (tools/prepare_clips.sh), assets/vo/ms/<line>.wav and
 assets/vo/ms/words.json (Whisper word timestamps of those lines).
 """
@@ -19,6 +20,7 @@ sys.path.insert(0, HERE)
 import edl  # noqa: E402
 
 os.chdir(ROOT)
+FINAL = "--final" in sys.argv  # final render: leave out the preview badge / labels (#guides)
 nl = "\n"
 
 
@@ -170,9 +172,10 @@ scenes = [f'    <div id="{L["id"]}" data-composition-id="{L["id"]}" data-composi
 scenes.append(f'    <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" '
               f'data-start="0" data-duration="{r(DURATION)}" data-track-index="2" data-track-kind="captions" '
               f'data-width="1080" data-height="1920" style="z-index:80"></div>')
-scenes.append(f'    <div id="guides" data-composition-id="guides" data-composition-src="compositions/guides.html" '
+if not FINAL:
+    scenes.append(f'    <div id="guides" data-composition-id="guides" data-composition-src="compositions/guides.html" '
               f'data-start="0" data-duration="{r(DURATION)}" data-track-index="3" data-track-kind="graphics" '
-              f"data-width=\"1080\" data-height=\"1920\" data-variable-values='{{\"enabled\": true}}' style=\"z-index:90\"></div>")
+                  f"data-width=\"1080\" data-height=\"1920\" data-variable-values='{{\"enabled\": true}}' style=\"z-index:90\"></div>")
 
 for vid, s in vo_start.items():
     audio.append(f'    <audio id="vo-{vid}" class="clip" src="{edl.VO_DIR}/{vid}.wav" data-start="{r(s)}" '
