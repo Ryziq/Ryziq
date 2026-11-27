@@ -1,0 +1,77 @@
+<!-- GENERATED from tools/scenes/ by tools/build_edit.py (cue times come from the voice). -->
+<!-- PARAMETER MARKING (EzCad Mark parameter panel). Each row lights up when the voice reads it.
+     Values read off the footage: Pen 0, Mark Loop 1, Speed 400 mm/s, Power 50 %, Frequency 20 kHz,
+     Laser On TC 300 us, Laser Off TC 100 us, End TC 300 us, Polygon TC 100 us. VO p1..p5. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .hdr { position: absolute; left: 0; top: 300px; width: 1080px; display: flex; justify-content: center; }
+    .hdr-in { display: inline-flex; align-items: center; gap: 18px; padding: 14px 28px 14px 14px; border-radius: 22px; background: rgba(12, 12, 14, 0.88); opacity: 0; }
+    .hdr-step { padding: 8px 18px; border-radius: 14px; background: #ff3b30; color: #fff; font-family: "Inter", sans-serif; font-weight: 900; font-size: 32px; letter-spacing: 0.05em; }
+    .hdr-title { color: #fff; font-family: "Inter", sans-serif; font-weight: 900; font-size: 40px; }
+    .call { position: absolute; left: 120px; display: inline-flex; align-items: center; gap: 14px; padding: 14px 24px; border-radius: 18px; background: rgba(12, 12, 14, 0.9); border: 4px solid #ffc83d; color: #fff; font-family: "Inter", sans-serif; font-weight: 900; font-size: 38px; white-space: nowrap; opacity: 0; }
+    .call i { font-style: normal; color: #ffc83d; }
+    .center { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; }
+    .pill { display: inline-block; padding: 14px 26px; border-radius: 18px; background: rgba(12, 12, 14, 0.9); border: 4px solid #ffc83d; color: #fff; font-family: "Inter", sans-serif; font-weight: 900; font-size: 38px; white-space: nowrap; opacity: 0; }
+    .pill i { font-style: normal; color: #ffc83d; }
+    .pill.red { border-color: #ff3b30; }
+    .card { position: absolute; padding: 28px 34px; border-radius: 26px; background: rgba(12, 12, 14, 0.92); border: 4px solid #ffc83d; color: #fff; font-family: "Inter", sans-serif; opacity: 0; }
+    .card h3 { font-weight: 900; font-size: 38px; }
+    .card h3 i { font-style: normal; color: #ffc83d; }
+    .card p { margin-top: 10px; font-weight: 700; font-size: 30px; color: #ffc83d; }
+    .key { position: absolute; left: 420px; top: 470px; width: 240px; height: 250px; opacity: 0; }
+    .key-base { position: absolute; left: 0; top: 18px; width: 240px; height: 232px; border-radius: 34px; background: #8d8f96; }
+    .key-top { position: absolute; left: 0; top: 0; width: 240px; height: 232px; border-radius: 34px; background: linear-gradient(180deg, #ffffff 0%, #d9dbe0 100%); border: 3px solid #b9bcc4; display: flex; align-items: center; justify-content: center; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 104px; color: #1b1b1f; }
+    .key.red .key-base { background: #8a1f19; }
+    .key.red .key-top { background: linear-gradient(180deg, #ff6a5f 0%, #ff3b30 100%); border-color: #c92a21; color: #fff; }
+    .keylab { position: absolute; left: 0; top: 750px; width: 1080px; text-align: center; font-family: "Inter", sans-serif; font-weight: 900; font-size: 42px; color: #fff; text-shadow: 0 4px 0 rgba(0, 0, 0, 0.55), 0 0 20px rgba(0, 0, 0, 0.6); opacity: 0; }
+    .keylab i { font-style: normal; color: #ff5a4f; }
+
+    #pa-card { position: absolute; left: 120px; top: 420px; width: 480px; padding: 22px 22px 18px; border-radius: 24px; background: rgba(12, 12, 14, 0.92); border: 4px solid #ffc83d; opacity: 0; }
+    #pa-card h3 { font-family: "Inter", sans-serif; font-weight: 900; font-size: 32px; color: #fff; margin-bottom: 10px; }
+    #pa-card h3 i { font-style: normal; color: #ffc83d; }
+    .pr { display: flex; justify-content: space-between; align-items: center; height: 54px; padding: 0 14px; margin-top: 4px; border-radius: 12px; border: 3px solid transparent; font-family: "Inter", sans-serif; font-weight: 700; font-size: 30px; color: #fff; opacity: 0.35; }
+    .pr b { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 30px; color: #ffc83d; }
+    #pa-tip { left: 140px; top: 470px; width: 740px; }
+    #pa-tip .tl { margin-top: 14px; font-family: "Inter", sans-serif; font-weight: 900; font-size: 36px; color: #fff; }
+    #pa-tip .tl i { font-style: normal; color: #ffc83d; }
+  </style>
+  <div id="root" data-composition-id="param" data-width="1080" data-height="1920">
+    <div class="hdr" id="pa-hdr"><div class="hdr-in"><span class="hdr-step">EZCAD</span><span class="hdr-title">PARAMETER MARKING</span></div></div>
+    <div id="pa-card">
+      <h3>Tray <i>brass</i></h3>
+      <div class="pr" id="pr-speed"><span>Speed</span><b>400 mm/s</b></div>
+      <div class="pr" id="pr-power"><span>Power</span><b>50 %</b></div>
+      <div class="pr" id="pr-freq"><span>Frequency</span><b>20 kHz</b></div>
+      <div class="pr" id="pr-loop"><span>Mark Loop</span><b>1</b></div>
+      <div class="pr" id="pr-on"><span>Laser On TC</span><b>300 &micro;s</b></div>
+      <div class="pr" id="pr-off"><span>Laser Off TC</span><b>100 &micro;s</b></div>
+      <div class="pr" id="pr-end"><span>End TC</span><b>300 &micro;s</b></div>
+      <div class="pr" id="pr-poly"><span>Polygon TC</span><b>100 &micro;s</b></div>
+    </div>
+    <div class="card" id="pa-tip">
+      <h3>Nak ukiran <i>lebih jelas?</i></h3>
+      <div class="tl">Speed <i>&darr;</i> perlahankan</div>
+      <div class="tl">atau Power <i>&uarr;</i> sedikit</div>
+      <p>Cuba dulu atas bahan lebihan</p>
+    </div>
+  </div>
+  <script>
+    const C = {"start": 0.0, "dur": 27.27, "par": 0.0, "vo_p1": 0.2, "vo_p1_end": 2.505, "vo_p2": 2.805, "vo_p2_end": 7.78, "vo_p3": 8.08, "vo_p3_end": 11.618, "vo_p4": 11.918, "vo_p4_end": 20.668, "vo_p5": 21.018, "vo_p5_end": 26.77, "p_speed": 2.805, "p_power": 4.605, "p_freq": 6.205, "p_loop": 8.42, "p_on": 12.298, "p_off": 13.698, "p_end": 14.878, "p_poly": 16.198, "p_delay": 18.258, "p_tip": 21.958, "p_scrap": 26.358};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#pa-hdr .hdr-in", { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, 0.1);
+    tl.fromTo("#pa-card", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, C.vo_p1 + 0.3);
+    // light up each row on its word; the previous one stays lit but loses the frame
+    const steps = [["#pr-speed", C.p_speed], ["#pr-power", C.p_power], ["#pr-freq", C.p_freq], ["#pr-loop", C.p_loop],
+                   ["#pr-on", C.p_on], ["#pr-off", C.p_off], ["#pr-end", C.p_end], ["#pr-poly", C.p_poly]];
+    steps.forEach(([sel, t], i) => {
+      tl.to(sel, { opacity: 1, borderColor: "#ffc83d", backgroundColor: "rgba(255, 200, 61, 0.16)", duration: 0.18, ease: "power2.out" }, t);
+      const next = i + 1 < steps.length ? steps[i + 1][1] : C.p_delay;
+      tl.to(sel, { borderColor: "rgba(255, 200, 61, 0)", backgroundColor: "rgba(255, 200, 61, 0)", duration: 0.15 }, Math.max(t + 0.3, next - 0.05));
+    });
+    tl.to(["#pa-card"], { opacity: 0, x: -30, duration: 0.2, ease: "power2.in" }, C.p_tip - 0.25);
+    tl.fromTo("#pa-tip", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.5)" }, C.p_tip);
+    tl.to(["#pa-tip", "#pa-hdr .hdr-in"], { opacity: 0, duration: 0.2, ease: "power2.in" }, C.dur - 0.25);
+    window.__timelines["param"] = tl;
+  </script>
+</template>

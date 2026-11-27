@@ -20,7 +20,6 @@ __COMMON_CSS__
     <div class="call" id="ez-c2">Ada <i>preview</i> fail</div>
     <div class="center" id="ez-c3"><span class="pill">UBAH SAIZ &amp; KEDUDUKAN</span></div>
     <div id="ez-box" data-layout-ignore><div class="ez-corner" id="ez-tl"></div><div class="ez-corner" id="ez-tr"></div><div class="ez-corner" id="ez-bl"></div><div class="ez-corner" id="ez-br"></div></div>
-    <div class="card" id="ez-pen"><h3>PARAMETER <i>PEN</i></h3><div class="ez-row" id="ez-r1"><span>SPEED</span><b>mm/s</b></div><div class="ez-row" id="ez-r2"><span>POWER</span><b>%</b></div><p>Ikut jenis bahan</p></div>
   </div>
   <script>
     const C = __CUES__;
@@ -33,11 +32,7 @@ __COMMON_CSS__
     tl.fromTo("#ez-box", { opacity: 0 }, { opacity: 1, duration: 0.15 }, C.ubah + 0.1);
     [["#ez-tl", -90, -90], ["#ez-tr", 90, -90], ["#ez-bl", -90, 90], ["#ez-br", 90, 90]].forEach(([s, x, y]) =>
       tl.fromTo(s, { x, y }, { x: 0, y: 0, duration: 0.7, ease: "power3.inOut" }, C.ubah + 0.12));
-    tl.to(["#ez-c3 .pill", "#ez-box"], { opacity: 0, duration: 0.18 }, C.param - 0.2);
-    tl.fromTo("#ez-pen", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.5)" }, C.param);
-    tl.fromTo("#ez-r1", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3 }, C.speed);
-    tl.fromTo("#ez-r2", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3 }, C.power);
-    tl.to(["#ez-pen", "#ez-hdr .hdr-in"], { opacity: 0, duration: 0.2, ease: "power2.in" }, C.dur - 0.25);
+    tl.to(["#ez-c3 .pill", "#ez-box", "#ez-hdr .hdr-in"], { opacity: 0, duration: 0.2, ease: "power2.in" }, C.dur - 0.25);
     window.__timelines["ezcad"] = tl;
   </script>
 </template>

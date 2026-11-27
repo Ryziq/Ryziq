@@ -43,10 +43,9 @@
     <div class="call" id="ez-c2">Ada <i>preview</i> fail</div>
     <div class="center" id="ez-c3"><span class="pill">UBAH SAIZ &amp; KEDUDUKAN</span></div>
     <div id="ez-box" data-layout-ignore><div class="ez-corner" id="ez-tl"></div><div class="ez-corner" id="ez-tr"></div><div class="ez-corner" id="ez-bl"></div><div class="ez-corner" id="ez-br"></div></div>
-    <div class="card" id="ez-pen"><h3>PARAMETER <i>PEN</i></h3><div class="ez-row" id="ez-r1"><span>SPEED</span><b>mm/s</b></div><div class="ez-row" id="ez-r2"><span>POWER</span><b>%</b></div><p>Ikut jenis bahan</p></div>
   </div>
   <script>
-    const C = {"start": 0.0, "dur": 19.092, "ez_menu": 0.0, "ez_import": 3.651, "ez_placed": 10.537, "ez_params": 14.606, "ez_pens": 17.214, "vo_e1": 0.2, "vo_e1_end": 3.38, "vo_e2": 3.68, "vo_e2_end": 9.619, "vo_e3": 9.919, "vo_e3_end": 14.725, "vo_e4": 15.025, "vo_e4_end": 18.692, "ezcad": 1.7, "import": 4.44, "preview": 7.26, "ubah": 12.159, "param": 15.965, "speed": 16.925, "power": 17.365};
+    const C = {"start": 0.0, "dur": 15.125, "ez_menu": 0.0, "ez_import": 2.893, "ez_placed": 8.348, "ez_params": 11.571, "ez_pens": 13.637, "vo_e1": 0.2, "vo_e1_end": 3.38, "vo_e2": 3.68, "vo_e2_end": 9.619, "vo_e3": 9.919, "vo_e3_end": 14.725, "ezcad": 1.7, "import": 4.44, "preview": 7.26, "ubah": 12.159};
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#ez-hdr .hdr-in", { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, 0.1);
     tl.fromTo("#ez-c1", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, C.import);
@@ -56,11 +55,7 @@
     tl.fromTo("#ez-box", { opacity: 0 }, { opacity: 1, duration: 0.15 }, C.ubah + 0.1);
     [["#ez-tl", -90, -90], ["#ez-tr", 90, -90], ["#ez-bl", -90, 90], ["#ez-br", 90, 90]].forEach(([s, x, y]) =>
       tl.fromTo(s, { x, y }, { x: 0, y: 0, duration: 0.7, ease: "power3.inOut" }, C.ubah + 0.12));
-    tl.to(["#ez-c3 .pill", "#ez-box"], { opacity: 0, duration: 0.18 }, C.param - 0.2);
-    tl.fromTo("#ez-pen", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.5)" }, C.param);
-    tl.fromTo("#ez-r1", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3 }, C.speed);
-    tl.fromTo("#ez-r2", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3 }, C.power);
-    tl.to(["#ez-pen", "#ez-hdr .hdr-in"], { opacity: 0, duration: 0.2, ease: "power2.in" }, C.dur - 0.25);
+    tl.to(["#ez-c3 .pill", "#ez-box", "#ez-hdr .hdr-in"], { opacity: 0, duration: 0.2, ease: "power2.in" }, C.dur - 0.25);
     window.__timelines["ezcad"] = tl;
   </script>
 </template>

@@ -33,6 +33,12 @@ LINES = {
     "e2": "Pergi File, Import Vector File, dan pilih fail S V G tadi. Ada preview, jadi senang nak pastikan fail yang betul.",
     "e3": "Lakaran akan muncul dalam workspace. Ubah saiz dan kedudukan, supaya muat dalam kawasan tray.",
     "e4": "Kemudian, periksa parameter pen, macam speed dan power, ikut jenis bahan.",
+    # Parameter marking (footage: "parameters marking lazer.mov"), values read off the EzCad panel
+    "p1": "Ini parameter yang saya guna untuk tray brass ni.",
+    "p2": "Speed empat ratus milimeter sesaat, power lima puluh peratus, dan frequency dua puluh kilohertz.",
+    "p3": "Untuk Mark Loop, saya letak satu. Maksudnya, laser tanda sekali sahaja.",
+    "p4": "Laser On T C tiga ratus, Laser Off T C seratus, End T C tiga ratus, dan Polygon T C seratus mikrosaat. Ni delay masa laser hidup dan padam, biasanya biar default.",
+    "p5": "Kalau nak ukiran lebih jelas, perlahankan speed atau naikkan power sedikit, dan cuba dulu atas bahan lebihan.",
     "t1": "Langkah keempat. Letak tray brass atas jig, dan pastikan dia tak bergerak masa laser berjalan.",
     "t2": "Pastikan juga jarak fokus betul, antara kepala laser dengan permukaan tray.",
     "t3": "Dan yang paling penting, pakai cermin mata keselamatan laser.",
@@ -50,7 +56,7 @@ REF_TEXT = (
     "A, B, C, D, and yes, what can I help you sir?"
 )
 SPEED = {}
-SEED = {"a1": 23, "e4": 11, "r3": 5}  # re-takes after a Whisper check (default seed 7)
+SEED = {"a1": 23, "e4": 11, "r3": 5, "p3": 3}  # re-takes after a Whisper check (default seed 7)
 
 
 DEEPEN = "rubberband=pitch=0.93:formant=preserved:pitchq=quality"  # ~-1.3 semitones, deeper but natural

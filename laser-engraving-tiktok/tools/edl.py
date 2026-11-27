@@ -33,6 +33,7 @@ SOURCES = {
     "ez_placed": ("IMG_6903", 37.60, 41.50), # design in the workspace
     "ez_params": ("IMG_6903", 41.50, 44.00), # Light(F1)/Mark(F2) + parameters
     "ez_pens": ("IMG_6903", 50.00, 51.80),   # pen list
+    "par": ("PARAMS", 0.30, 18.90),          # EzCad Mark parameter panel (cursor points at each field)
     "st_tray": ("IMG_6903", 45.80, 47.60),   # tray onto the jig
     "st_head": ("IMG_6903", 52.00, 55.00),   # laser head above the tray (focus)
     "st_goggles": ("IMG_6904", 4.00, 5.90),  # safety glasses on the desk
@@ -53,25 +54,28 @@ SECTIONS = [
     dict(id="hook", fixed=4.40, lead=0.15, vo=[("h1", 0)],
          shots=[("hook_a", 0.6), ("hook_b", 1.5), ("hook_c", 1.0), ("hook_d", 1.3)], exact=True),
     dict(id="intro", fixed=9.45, vo=[], shots=[("intro_a", 6.10), ("intro_b", 3.35)], exact=True),
-    dict(id="overview", lead=0.3, tail=1.5, vo=[("o1", 0), ("o2", 0.35)], shots=[("still:tray", 1)]),
+    dict(id="overview", lead=0.3, tail=1.2, vo=[("o1", 0), ("o2", 0.35)], shots=[("still:tray", 1)]),
     dict(id="ai", lead=0.3, tail=0.4, vo=[("a1", 0), ("a2", 0.35), ("a3", 0.35), ("a4", 0.35), ("a5", 0.35)],
          shots=[("card", 1)]),
     dict(id="trace", lead=0.2, tail=0.4, vo=[("i1", 0), ("i2", 0.3), ("i3", 0.3), ("i4", 0.3), ("i5", 0.3)],
          shots=[("il_open", 2.9), ("il_panel", 9.0), ("il_traced", 7.0)], anchors={"il_panel": "i1+2.0", "il_traced": "i4"}),
     dict(id="svg", lead=0.2, tail=0.4, vo=[("s1", 0), ("s2", 0.3)], shots=[("sv_menu", 3.0), ("sv_dialog", 4.3)]),
-    dict(id="ezcad", lead=0.2, tail=0.4, vo=[("e1", 0), ("e2", 0.3), ("e3", 0.3), ("e4", 0.3)],
+    dict(id="ezcad", lead=0.2, tail=0.4, vo=[("e1", 0), ("e2", 0.3), ("e3", 0.3)],  # e4 ("periksa parameter pen") replaced by the param section
          shots=[("ez_menu", 3.5), ("ez_import", 6.6), ("ez_placed", 3.9), ("ez_params", 2.5), ("ez_pens", 1.8)]),
+    dict(id="param", lead=0.2, tail=0.5, vo=[("p1", 0), ("p2", 0.3), ("p3", 0.3), ("p4", 0.3), ("p5", 0.35)],
+         shots=[("par", 1)]),
     dict(id="setup", lead=0.2, tail=0.4, vo=[("t1", 0), ("t2", 0.3), ("t3", 0.3)],
          shots=[("st_tray", 2.4), ("st_head", 3.0), ("st_goggles", 1.8), ("st_warn", 1.8)],
          anchors={"st_head": "t2", "st_goggles": "t3"}),
     dict(id="f1", lead=0.2, tail=0.4, vo=[("f1", 0), ("f2", 0.35)], shots=[("f1_screen", 2.2), ("f1_tray", 10.4)]),
-    dict(id="f2", lead=0.2, tail=3.2, vo=[("m1", 0), ("m2", 0.35), ("m3", 0.35)],
+    dict(id="f2", lead=0.2, tail=2.8, vo=[("m1", 0), ("m2", 0.35), ("m3", 0.35)],
          shots=[("f2_screen", 3.5), ("f2_prog", 8.0), ("f2_sparks", 5.5)], sound_up="f2_sparks",
          anchors={"f2_prog": "m1+3.0", "f2_sparks": "m3"}),
     dict(id="result", lead=0.3, tail=0.9, vo=[("r1", 0), ("r2", 0.4), ("r3", 0.4)],
          shots=[("rs_hand", 5.0), ("still:tray", 8.0)]),
 ]
 AMBIENT_VOLUME = 0.18   # lab sound under the voice
+SILENT_SHOTS = {"par"}  # footage recorded without sound: played muted
 SOUND_UP_VOLUME = 1.0   # the real laser sound when it's let through
 RATE_RANGE = (0.3, 1.6)
 
@@ -83,6 +87,7 @@ MOVES = {
     "ez_placed": ("50% 50%", 1.00, 1.10), "ez_params": ("18% 88%", 1.00, 1.60),
     "st_head": ("50% 50%", 1.00, 1.10), "f1_tray": ("50% 100%", 1.22, 1.30),
     "f2_prog": ("50% 50%", 1.00, 1.12), "rs_hand": ("50% 50%", 1.00, 1.08),
+    "par": ("62% 45%", 1.00, 1.10),
 }
 
 # Motion-graphic cues: scene -> {cue: (vo line, word, nth match)}. Alternatives with "|".
@@ -101,8 +106,11 @@ CUES = {
     "svg": {"file": ("s1", "File", 1), "svg": ("s1", "SVG|S", 1), "pendrive": ("s2", "pendrive|pen", 1),
             "vector": ("s2", "vector|vektor", 1)},
     "ezcad": {"ezcad": ("e1", "Easy|EzCad|Cad|Easycad", 1), "import": ("e2", "Import", 1),
-              "preview": ("e2", "preview", 1), "ubah": ("e3", "Ubah", 1), "param": ("e4", "parameter", 1),
-              "speed": ("e4", "speed", 1), "power": ("e4", "power", 1)},
+              "preview": ("e2", "preview", 1), "ubah": ("e3", "Ubah", 1)},
+    "param": {"p_speed": ("p2", "Speed", 1), "p_power": ("p2", "power", 1), "p_freq": ("p2", "frequency|frekuensi", 1),
+              "p_loop": ("p3", "Loop|Mark", 1), "p_on": ("p4", "On", 1), "p_off": ("p4", "Off", 1),
+              "p_end": ("p4", "End|ntc300|ntc", 1), "p_poly": ("p4", "Polygon|poligon", 1), "p_delay": ("p4", "delay", 1),
+              "p_tip": ("p5", "jelas", 1), "p_scrap": ("p5", "lebihan", 1)},
     "setup": {"jig": ("t1", "jig", 1), "fokus": ("t2", "fokus", 1), "safety": ("t3", "cermin", 1)},
     "f1": {"key": ("f1", "F1|F|one", 1), "outline": ("f1", "outline", 1), "tanpa": ("f1", "tanpa", 1),
            "selaras": ("f2", "selaraskan", 1), "lagi": ("f2", "sekali", 1)},
@@ -133,6 +141,11 @@ CAPTIONS = {
     "e2": ["Pergi **File, Import Vector File,**", "dan pilih fail **SVG** tadi.", "Ada **preview,**", "jadi senang nak pastikan fail yang betul."],
     "e3": ["Lakaran akan muncul dalam workspace.", "**Ubah saiz dan kedudukan,**", "supaya muat dalam kawasan tray."],
     "e4": ["Kemudian, periksa **parameter pen,**", "macam **speed** dan **power,**", "ikut jenis bahan."],
+    "p1": ["Ini **parameter** yang saya guna", "untuk tray brass ni."],
+    "p2": ["**Speed 400 mm/s,**", "**power 50%,**", "dan **frequency 20 kHz.**"],
+    "p3": ["Untuk **Mark Loop,** saya letak **1.**", "Maksudnya, laser tanda sekali sahaja."],
+    "p4": ["**Laser On TC 300,**", "**Laser Off TC 100,**", "**End TC 300,**", "dan **Polygon TC 100** mikrosaat.", "Ni delay masa laser hidup dan padam,", "biasanya biar **default.**"],
+    "p5": ["Kalau nak ukiran **lebih jelas,**", "**perlahankan speed**", "atau **naikkan power** sedikit,", "dan cuba dulu atas **bahan lebihan.**"],
     "t1": ["~Langkah keempat.", "Letak **tray brass** atas **jig,**", "dan pastikan dia tak bergerak", "masa laser berjalan."],
     "t2": ["Pastikan juga **jarak fokus** betul,", "antara kepala laser", "dengan permukaan tray."],
     "t3": ["Dan yang paling penting,", "pakai **cermin mata keselamatan laser.**"],
@@ -175,7 +188,9 @@ SFX = [
     ("svg", "start", 0.0, "whoosh-short", 0.40), ("svg", "file", 0, "click", 0.8), ("svg", "svg", 0, "pop", 0.65),
     ("svg", "pendrive", 0, "click-soft", 0.75),
     ("ezcad", "start", 0.0, "whoosh", 0.45), ("ezcad", "import", 0, "click", 0.8), ("ezcad", "ubah", 0, "pop", 0.55),
-    ("ezcad", "param", 0, "click-soft", 0.75),
+    ("param", "start", 0.0, "whoosh", 0.45), ("param", "p_speed", 0, "click-soft", 0.7), ("param", "p_power", 0, "click-soft", 0.7),
+    ("param", "p_freq", 0, "click-soft", 0.7), ("param", "p_loop", 0, "pop", 0.5), ("param", "p_on", 0, "click-soft", 0.6),
+    ("param", "p_end", 0, "click-soft", 0.6), ("param", "p_tip", 0, "pop", 0.55),
     ("setup", "start", 0.0, "whoosh", 0.45), ("setup", "fokus", 0, "click-soft", 0.75), ("setup", "safety", 0, "ping", 0.6),
     ("f1", "start", 0.0, "whoosh", 0.45), ("f1", "key", 0, "key-press", 2.5), ("f1", "outline", 0.2, "pop", 0.55),
     ("f2", "start", 0.0, "whoosh-short", 0.40), ("f2", "key", 0, "key-press", 2.5),
@@ -188,6 +203,6 @@ SFX = [
 SECTION_LABELS = {
     "hook": "00 HOOK", "intro": "01 INTRO - audio asal + sari kata", "overview": "02 OVERVIEW 4 langkah",
     "ai": "03 LANGKAH 1 - AI (Gemini)", "trace": "04 LANGKAH 2 - Illustrator", "svg": "05 Simpan SVG",
-    "ezcad": "06 LANGKAH 3 - EzCad", "setup": "07 LANGKAH 4 - Setup + keselamatan", "f1": "08 F1 lampu merah",
+    "ezcad": "06 LANGKAH 3 - EzCad", "param": "06b PARAMETER MARKING", "setup": "07 LANGKAH 4 - Setup + keselamatan", "f1": "08 F1 lampu merah",
     "f2": "09 F2 mark", "result": "10 HASIL + recap + CTA",
 }

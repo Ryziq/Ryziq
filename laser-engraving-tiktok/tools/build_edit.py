@@ -156,10 +156,11 @@ for L in layout:
         else:
             vol = 1.0 if L["id"] == "intro" else (edl.SOUND_UP_VOLUME if L["sec"].get("sound_up") == shot else edl.AMBIENT_VOLUME)
             pr = f' data-playback-rate="{r(rate)}"' if abs(rate - 1) > 1e-3 else ""
+            snd = "muted" if shot in getattr(edl, "SILENT_SHOTS", ()) else f'data-has-audio="true" data-volume="{r(vol)}"'
             media.append(f'    <div class="vwrap" id="w-{uid}" style="z-index:{z}">\n'
                          f'      <video id="m-{uid}" class="clip" src="assets/clips/{shot}.mp4" data-start="{r(s0)}" '
-                         f'data-duration="{r(slot)}"{pr} data-track-index="0" data-has-audio="true" '
-                         f'data-volume="{r(vol)}" playsinline></video>\n    </div>')
+                         f'data-duration="{r(slot)}"{pr} data-track-index="0" {snd} '
+                         f'playsinline></video>\n    </div>')
         z += 1
         if shot in edl.MOVES:
             o, a, b = edl.MOVES[shot]

@@ -1,0 +1,54 @@
+<!-- PARAMETER MARKING (EzCad Mark parameter panel). Each row lights up when the voice reads it.
+     Values read off the footage: Pen 0, Mark Loop 1, Speed 400 mm/s, Power 50 %, Frequency 20 kHz,
+     Laser On TC 300 us, Laser Off TC 100 us, End TC 300 us, Polygon TC 100 us. VO p1..p5. -->
+<template>
+  <style>
+__COMMON_CSS__
+    #pa-card { position: absolute; left: 120px; top: 420px; width: 480px; padding: 22px 22px 18px; border-radius: 24px; background: rgba(12, 12, 14, 0.92); border: 4px solid #ffc83d; opacity: 0; }
+    #pa-card h3 { font-family: "Inter", sans-serif; font-weight: 900; font-size: 32px; color: #fff; margin-bottom: 10px; }
+    #pa-card h3 i { font-style: normal; color: #ffc83d; }
+    .pr { display: flex; justify-content: space-between; align-items: center; height: 54px; padding: 0 14px; margin-top: 4px; border-radius: 12px; border: 3px solid transparent; font-family: "Inter", sans-serif; font-weight: 700; font-size: 30px; color: #fff; opacity: 0.35; }
+    .pr b { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 30px; color: #ffc83d; }
+    #pa-tip { left: 140px; top: 470px; width: 740px; }
+    #pa-tip .tl { margin-top: 14px; font-family: "Inter", sans-serif; font-weight: 900; font-size: 36px; color: #fff; }
+    #pa-tip .tl i { font-style: normal; color: #ffc83d; }
+  </style>
+  <div id="root" data-composition-id="param" data-width="1080" data-height="1920">
+    <div class="hdr" id="pa-hdr"><div class="hdr-in"><span class="hdr-step">EZCAD</span><span class="hdr-title">PARAMETER MARKING</span></div></div>
+    <div id="pa-card">
+      <h3>Tray <i>brass</i></h3>
+      <div class="pr" id="pr-speed"><span>Speed</span><b>400 mm/s</b></div>
+      <div class="pr" id="pr-power"><span>Power</span><b>50 %</b></div>
+      <div class="pr" id="pr-freq"><span>Frequency</span><b>20 kHz</b></div>
+      <div class="pr" id="pr-loop"><span>Mark Loop</span><b>1</b></div>
+      <div class="pr" id="pr-on"><span>Laser On TC</span><b>300 &micro;s</b></div>
+      <div class="pr" id="pr-off"><span>Laser Off TC</span><b>100 &micro;s</b></div>
+      <div class="pr" id="pr-end"><span>End TC</span><b>300 &micro;s</b></div>
+      <div class="pr" id="pr-poly"><span>Polygon TC</span><b>100 &micro;s</b></div>
+    </div>
+    <div class="card" id="pa-tip">
+      <h3>Nak ukiran <i>lebih jelas?</i></h3>
+      <div class="tl">Speed <i>&darr;</i> perlahankan</div>
+      <div class="tl">atau Power <i>&uarr;</i> sedikit</div>
+      <p>Cuba dulu atas bahan lebihan</p>
+    </div>
+  </div>
+  <script>
+    const C = __CUES__;
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#pa-hdr .hdr-in", { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, 0.1);
+    tl.fromTo("#pa-card", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, C.vo_p1 + 0.3);
+    // light up each row on its word; the previous one stays lit but loses the frame
+    const steps = [["#pr-speed", C.p_speed], ["#pr-power", C.p_power], ["#pr-freq", C.p_freq], ["#pr-loop", C.p_loop],
+                   ["#pr-on", C.p_on], ["#pr-off", C.p_off], ["#pr-end", C.p_end], ["#pr-poly", C.p_poly]];
+    steps.forEach(([sel, t], i) => {
+      tl.to(sel, { opacity: 1, borderColor: "#ffc83d", backgroundColor: "rgba(255, 200, 61, 0.16)", duration: 0.18, ease: "power2.out" }, t);
+      const next = i + 1 < steps.length ? steps[i + 1][1] : C.p_delay;
+      tl.to(sel, { borderColor: "rgba(255, 200, 61, 0)", backgroundColor: "rgba(255, 200, 61, 0)", duration: 0.15 }, Math.max(t + 0.3, next - 0.05));
+    });
+    tl.to(["#pa-card"], { opacity: 0, x: -30, duration: 0.2, ease: "power2.in" }, C.p_tip - 0.25);
+    tl.fromTo("#pa-tip", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.5)" }, C.p_tip);
+    tl.to(["#pa-tip", "#pa-hdr .hdr-in"], { opacity: 0, duration: 0.2, ease: "power2.in" }, C.dur - 0.25);
+    window.__timelines["param"] = tl;
+  </script>
+</template>
