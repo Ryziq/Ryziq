@@ -33,7 +33,7 @@ npx hyperframes@0.9.102 render -q draft -o preview.mp4
 ## Render FINAL (dah dibuat)
 
 1. Semak `INTRO_PROGRAMME` dalam `tools/edl.py` ("BMIM, FTKIP, UTeM").
-2. (pilihan) Gambar asal → ganti `assets/stills/photo_placeholder.svg` dalam `tools/scenes/ai.html`.
+2. Gambar asal (muka di-blur) ada di `assets/stills/photo_original.jpg`, dipakai dalam hook dan Langkah 1.
 3. `python3 tools/build_edit.py --final` (buang badge + label preview)
 4. `npx hyperframes@0.9.102 render -q delivery -o master.mp4`
 5. Export TikTok: H.264 CRF 19 (max 9 Mbps), audio loudnorm ke ~−14 LUFS / −1.5 dBTP → `final/TikTok_Laser_Engraving_BMIM3224_Haziq_FINAL.mp4`
