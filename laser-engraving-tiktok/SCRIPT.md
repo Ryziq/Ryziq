@@ -2,8 +2,8 @@
 
 **Pelajar:** Mohamad Haziq Fikri bin Azman
 **Subjek:** BMIM3224 Surface Aesthetics of Machined Component (FTKIP, UTeM)
-**Panjang:** 2:36.9 (sasaran 2–3 min) · 9:16 (1080x1920) · 30 fps
-**Status:** v4 (tambah parameter) = PREVIEW, belum render final. Final sebelum ni (v3) → `final/TikTok_Laser_Engraving_BMIM3224_Haziq_FINAL.mp4` (1080x1920, 30 fps, H.264, audio −14.7 LUFS / −1.5 dBTP). Fail video tak masuk git (terlalu besar).
+**Panjang:** 2:59.5 (sasaran 2–3 min) · 9:16 (1080x1920) · 30 fps
+**Status:** **FINAL v4 dah render** → `final/TikTok_Laser_Engraving_BMIM3224_Haziq_FINAL.mp4` (2:59.5, 1080x1920, 30 fps, H.264, audio −14.2 LUFS / −1.5 dBTP, termasuk bahagian Parameter Marking). Fail video tak masuk git (terlalu besar).
 
 **Apa yang berubah dari versi 1:**
 - VO, sari kata dan semua teks atas skrin kini dalam **Bahasa Melayu**.
