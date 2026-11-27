@@ -1,0 +1,45 @@
+<!-- F2 = MARK: laser fires; safety warning; repeat passes for depth; real laser sound after the voice. VO m1..m3. -->
+<template>
+  <style>
+__COMMON_CSS__
+    #f2-flash { position: absolute; inset: 0; background: #ff3b30; opacity: 0; }
+    #f2-prog { position: absolute; left: 190px; top: 320px; width: 690px; height: 120px; padding: 18px 26px; border-radius: 22px; background: rgba(12, 12, 14, 0.88); opacity: 0; }
+    #f2-txt, #f2-done { position: absolute; left: 26px; top: 18px; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 34px; color: #fff; }
+    #f2-done { color: #ffc83d; opacity: 0; }
+    #f2-track { position: absolute; left: 26px; top: 72px; width: 638px; height: 18px; border-radius: 9px; background: rgba(255, 255, 255, 0.18); overflow: hidden; }
+    #f2-fill { position: absolute; left: 0; top: 0; width: 638px; height: 18px; border-radius: 9px; background: linear-gradient(90deg, #ff3b30, #ffc83d); }
+    #f2-warn { position: absolute; left: 160px; top: 500px; width: 720px; padding: 26px 30px; border-radius: 26px; background: #ffd400; color: #111; font-family: "Inter", sans-serif; font-weight: 900; font-size: 40px; line-height: 1.15; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55); opacity: 0; }
+    #f2-warn small { display: block; font-size: 28px; margin-bottom: 8px; }
+    #f2-rep { top: 500px; }
+  </style>
+  <div id="root" data-composition-id="f2" data-width="1080" data-height="1920">
+    <div id="f2-flash"></div>
+    <div class="key red" id="f2-key"><div class="key-base"></div><div class="key-top" id="f2-keytop">F2</div></div>
+    <div class="keylab" id="f2-keylab"><i>F2</i> = MARK (laser tembak)</div>
+    <div id="f2-prog" data-layout-allow-overlap><div id="f2-txt">F2 &middot; MENANDA...</div><div id="f2-done">SIAP!</div><div id="f2-track"><div id="f2-fill"></div></div></div>
+    <div id="f2-warn"><small>KESELAMATAN</small>JANGAN sentuh tray.<br />JANGAN tengok terus cahaya laser.</div>
+    <div class="center" id="f2-rep"><span class="pill">Ulang <i>mark</i> = ukiran lebih dalam</span></div>
+  </div>
+  <script>
+    const C = __CUES__;
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#f2-key", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, C.key - 0.35);
+    tl.to("#f2-keytop", { y: 16, duration: 0.07, ease: "power2.in" }, C.key);
+    tl.to("#f2-keytop", { y: 0, duration: 0.14, ease: "power2.out" }, C.key + 0.12);
+    tl.fromTo("#f2-keylab", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, C.key + 0.15);
+    tl.to(["#f2-key", "#f2-keylab"], { opacity: 0, duration: 0.18, ease: "power2.in" }, Math.max(C.f2_prog, C.key + 1.6));
+    const p0 = Math.max(C.f2_prog, C.key + 1.6) + 0.2;
+    tl.fromTo("#f2-prog", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, p0);
+    tl.fromTo("#f2-fill", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: C.dur - 0.8 - p0, ease: "none" }, p0);
+    tl.set("#f2-txt", { opacity: 0 }, C.dur - 0.8);
+    tl.set("#f2-done", { opacity: 1 }, C.dur - 0.8);
+    tl.set("#f2-flash", { opacity: 0.35 }, C.f2_sparks);
+    tl.to("#f2-flash", { opacity: 0, duration: 0.35, ease: "power2.out" }, C.f2_sparks);
+    tl.fromTo("#f2-warn", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, C.jangan);
+    tl.to("#f2-warn", { opacity: 0, duration: 0.2 }, C.ulang - 0.25);
+    tl.fromTo("#f2-rep .pill", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, C.ulang);
+    tl.to("#f2-rep .pill", { opacity: 0, duration: 0.2 }, C.vo_m3_end + 0.6);
+    tl.to("#f2-prog", { opacity: 0, duration: 0.15, ease: "power2.in" }, C.dur - 0.2);
+    window.__timelines["f2"] = tl;
+  </script>
+</template>

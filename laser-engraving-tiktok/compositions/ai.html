@@ -1,170 +1,136 @@
-<!-- STEP 1 - AI SKETCH (10.54-16.40). 0-4.0 s: full-frame card PHOTO -> AI -> LINE SKETCH,
-     then the real footage of the sketch in Illustrator plays under the header.
-     VO: "Step one. Take a photo, and let AI turn it into a clean, black and white line sketch."
-     To use your real photo: save it as assets/stills/photo.jpg and change #ai-photo's src. -->
+<!-- GENERATED from tools/scenes/ by tools/build_edit.py (cue times come from the voice). -->
+<!-- LANGKAH 1 - LAKARAN AI (Google Gemini), following the lecturer's method:
+     snap photo -> Gemini prompt "sketch line" + remove background -> many versions -> pick -> download.
+     No footage of this step, so it is a full-frame animated card. VO a1..a5. -->
 <template>
   <style>
-    #root {
-      position: absolute;
-      inset: 0;
-    }
-    #ai-card {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(120% 70% at 50% 40%, #24242a 0%, #0d0d10 70%);
-    }
-    .hdr {
-      position: absolute;
-      left: 0;
-      top: 300px;
-      width: 1080px;
-      display: flex;
-      justify-content: center;
-    }
-    .hdr-in {
-      display: inline-flex;
-      align-items: center;
-      gap: 18px;
-      padding: 14px 28px 14px 14px;
-      border-radius: 22px;
-      background: rgba(12, 12, 14, 0.88);
-    }
-    .hdr-step {
-      padding: 8px 18px;
-      border-radius: 14px;
-      background: #ff3b30;
-      color: #fff;
-      font-family: "Inter", sans-serif;
-      font-weight: 900;
-      font-size: 34px;
-      letter-spacing: 0.06em;
-    }
-    .hdr-title {
-      color: #fff;
-      font-family: "Inter", sans-serif;
-      font-weight: 900;
-      font-size: 44px;
-    }
-    .ai-frame {
-      position: absolute;
-      top: 500px;
-      width: 330px;
-      height: 440px;
-      border-radius: 22px;
-      overflow: hidden;
-      background: #fff;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
-    }
-    .ai-frame img {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 330px;
-      height: 440px;
-      object-fit: cover;
-    }
-    #ai-left {
-      left: 150px;
-    }
-    #ai-right {
-      left: 600px;
-    }
-    .ai-label {
-      position: absolute;
-      top: 965px;
-      width: 330px;
-      text-align: center;
-      font-family: "Inter", sans-serif;
-      font-weight: 900;
-      font-size: 32px;
-      letter-spacing: 0.06em;
-      color: #fff;
-    }
-    #ai-label-l {
-      left: 150px;
-    }
-    #ai-label-r {
-      left: 600px;
-      color: #ffc83d;
-    }
-    #ai-reveal {
-      position: absolute;
-      inset: 0;
-    }
-    #ai-scan {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 330px;
-      height: 6px;
-      background: #ffc83d;
-      box-shadow: 0 0 22px 6px rgba(255, 200, 61, 0.8);
-    }
-    #ai-arrow {
-      position: absolute;
-      left: 480px;
-      top: 660px;
-      width: 120px;
-      height: 120px;
-    }
-    #ai-badge {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 120px;
-      height: 120px;
-      border-radius: 60px;
-      background: #ffc83d;
-      color: #111;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: "Archivo Black", sans-serif;
-      font-size: 46px;
-      box-shadow: 0 0 0 8px rgba(255, 200, 61, 0.25);
-    }
+    #root { position: absolute; inset: 0; }
+    .hdr { position: absolute; left: 0; top: 300px; width: 1080px; display: flex; justify-content: center; }
+    .hdr-in { display: inline-flex; align-items: center; gap: 18px; padding: 14px 28px 14px 14px; border-radius: 22px; background: rgba(12, 12, 14, 0.88); opacity: 0; }
+    .hdr-step { padding: 8px 18px; border-radius: 14px; background: #ff3b30; color: #fff; font-family: "Inter", sans-serif; font-weight: 900; font-size: 32px; letter-spacing: 0.05em; }
+    .hdr-title { color: #fff; font-family: "Inter", sans-serif; font-weight: 900; font-size: 40px; }
+    .call { position: absolute; left: 120px; display: inline-flex; align-items: center; gap: 14px; padding: 14px 24px; border-radius: 18px; background: rgba(12, 12, 14, 0.9); border: 4px solid #ffc83d; color: #fff; font-family: "Inter", sans-serif; font-weight: 900; font-size: 38px; white-space: nowrap; opacity: 0; }
+    .call i { font-style: normal; color: #ffc83d; }
+    .center { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; }
+    .pill { display: inline-block; padding: 14px 26px; border-radius: 18px; background: rgba(12, 12, 14, 0.9); border: 4px solid #ffc83d; color: #fff; font-family: "Inter", sans-serif; font-weight: 900; font-size: 38px; white-space: nowrap; opacity: 0; }
+    .pill i { font-style: normal; color: #ffc83d; }
+    .pill.red { border-color: #ff3b30; }
+    .card { position: absolute; padding: 28px 34px; border-radius: 26px; background: rgba(12, 12, 14, 0.92); border: 4px solid #ffc83d; color: #fff; font-family: "Inter", sans-serif; opacity: 0; }
+    .card h3 { font-weight: 900; font-size: 38px; }
+    .card h3 i { font-style: normal; color: #ffc83d; }
+    .card p { margin-top: 10px; font-weight: 700; font-size: 30px; color: #ffc83d; }
+    .key { position: absolute; left: 420px; top: 470px; width: 240px; height: 250px; opacity: 0; }
+    .key-base { position: absolute; left: 0; top: 18px; width: 240px; height: 232px; border-radius: 34px; background: #8d8f96; }
+    .key-top { position: absolute; left: 0; top: 0; width: 240px; height: 232px; border-radius: 34px; background: linear-gradient(180deg, #ffffff 0%, #d9dbe0 100%); border: 3px solid #b9bcc4; display: flex; align-items: center; justify-content: center; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 104px; color: #1b1b1f; }
+    .key.red .key-base { background: #8a1f19; }
+    .key.red .key-top { background: linear-gradient(180deg, #ff6a5f 0%, #ff3b30 100%); border-color: #c92a21; color: #fff; }
+    .keylab { position: absolute; left: 0; top: 750px; width: 1080px; text-align: center; font-family: "Inter", sans-serif; font-weight: 900; font-size: 42px; color: #fff; text-shadow: 0 4px 0 rgba(0, 0, 0, 0.55), 0 0 20px rgba(0, 0, 0, 0.6); opacity: 0; }
+    .keylab i { font-style: normal; color: #ff5a4f; }
+
+    #ai-bg { position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% 40%, #24242a 0%, #0d0d10 70%); }
+    .beat { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; }
+    /* beat 1: phone */
+    #ai-phone { position: absolute; left: 380px; top: 430px; width: 320px; height: 560px; border-radius: 44px; background: #111; border: 10px solid #2c2c33; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); }
+    #ai-phone img { position: absolute; left: 0; top: 0; width: 300px; height: 540px; object-fit: cover; }
+    #ai-flash { position: absolute; left: 380px; top: 430px; width: 320px; height: 560px; border-radius: 44px; background: #fff; opacity: 0; }
+    .tip { position: absolute; left: 120px; display: inline-flex; align-items: center; gap: 12px; padding: 10px 20px; border-radius: 14px; background: rgba(12, 12, 14, 0.9); border: 3px solid #ffc83d; color: #fff; font-family: "Inter", sans-serif; font-weight: 900; font-size: 30px; opacity: 0; }
+    .tip b { width: 26px; height: 26px; border-radius: 13px; background: #ffc83d; }
+    #ai-t1 { top: 560px; } #ai-t2 { top: 640px; }
+    /* beat 2: gemini chat */
+    #ai-chat { position: absolute; left: 150px; top: 430px; width: 730px; height: 560px; border-radius: 30px; background: #1b1b21; border: 3px solid #3a3a44; }
+    #ai-chat-h { position: absolute; left: 30px; top: 26px; font-family: "Inter", sans-serif; font-weight: 900; font-size: 40px; color: #fff; }
+    #ai-chat-h i { font-style: normal; background: linear-gradient(90deg, #6ea8ff, #c38cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    #ai-free { position: absolute; left: 30px; top: 92px; padding: 6px 14px; border-radius: 10px; background: #2f8f5b; color: #fff; font-family: "Inter", sans-serif; font-weight: 900; font-size: 28px; opacity: 0; }
+    #ai-up { position: absolute; right: 30px; top: 150px; width: 170px; height: 230px; border-radius: 18px; overflow: hidden; border: 3px solid #555; opacity: 0; }
+    #ai-up img { width: 170px; height: 230px; object-fit: cover; }
+    #ai-prompt { position: absolute; left: 30px; top: 400px; width: 670px; min-height: 130px; padding: 18px 22px; border-radius: 20px; background: #2a2a33; font-family: "Inter", sans-serif; font-weight: 700; font-size: 30px; line-height: 1.3; color: #fff; }
+    #ai-prompt .w { opacity: 0; }
+    #ai-prompt-lab { position: absolute; left: 30px; top: 352px; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 28px; color: #9aa0ad; }
+    /* beat 3: before / after */
+    .ba { position: absolute; top: 490px; width: 310px; height: 420px; border-radius: 22px; overflow: hidden; background: #fff; }
+    .ba img { width: 310px; height: 420px; object-fit: cover; }
+    #ai-b { left: 140px; } #ai-a { left: 570px; }
+    .ba-lab { position: absolute; top: 425px; width: 310px; text-align: center; font-family: "Inter", sans-serif; font-weight: 900; font-size: 28px; }
+    #ai-bl { left: 140px; color: #ff6a5f; } #ai-al { left: 570px; color: #ffc83d; }
+    #ai-x { position: absolute; left: 140px; top: 490px; width: 310px; height: 420px; border-radius: 22px; border: 8px solid #ff3b30; opacity: 0; }
+    #ai-arrow { position: absolute; left: 478px; top: 630px; font-family: "Inter", sans-serif; font-weight: 900; font-size: 80px; color: #ffc83d; }
+    /* beat 4: versions grid */
+    .v { position: absolute; width: 300px; height: 300px; border-radius: 20px; overflow: hidden; background: #fff; border: 6px solid transparent; }
+    .v img { position: absolute; width: 300px; height: 400px; object-fit: cover; }
+    #v1 { left: 225px; top: 440px; } #v2 { left: 555px; top: 440px; } #v3 { left: 225px; top: 770px; } #v4 { left: 555px; top: 770px; }
+    #v1 img { top: -20px; } #v2 img { top: -60px; transform: scale(1.15); } #v3 img { top: -10px; transform: scaleX(-1); } #v4 img { top: -90px; transform: scale(1.3); }
+    #ai-count { position: absolute; left: 0; top: 380px; width: 1080px; text-align: center; font-family: "Inter", sans-serif; font-weight: 900; font-size: 34px; color: #fff; opacity: 0; }
+    #ai-dl { position: absolute; left: 640px; top: 1000px; padding: 14px 26px; border-radius: 16px; background: #ffc83d; color: #111; font-family: "Inter", sans-serif; font-weight: 900; font-size: 34px; opacity: 0; }
   </style>
   <div id="root" data-composition-id="ai" data-width="1080" data-height="1920">
-    <div id="ai-card">
-      <div class="ai-frame" id="ai-left">
-        <img id="ai-photo" src="assets/stills/photo_placeholder.svg" alt="" />
-      </div>
-      <div class="ai-frame" id="ai-right">
-        <div id="ai-reveal">
-          <img src="assets/stills/sketch_crop.jpg" alt="" />
-        </div>
-        <div id="ai-scan"></div>
-      </div>
-      <div class="ai-label" id="ai-label-l">PHOTO</div>
-      <div class="ai-label" id="ai-label-r">LINE SKETCH</div>
-      <div id="ai-arrow"><div id="ai-badge">AI</div></div>
+    <div id="ai-bg"></div>
+    <div class="beat" id="b1">
+      <div id="ai-phone"><img src="assets/stills/photo_placeholder.svg" alt="" /></div>
+      <div id="ai-flash"></div>
+      <div class="tip" id="ai-t1"><b></b>Subjek jelas</div>
+      <div class="tip" id="ai-t2"><b></b>Cahaya cukup</div>
     </div>
-    <div class="hdr" id="ai-hdr">
-      <div class="hdr-in"><span class="hdr-step">STEP 1</span><span class="hdr-title">AI LINE SKETCH</span></div>
+    <div class="beat" id="b2">
+      <div id="ai-chat">
+        <div id="ai-chat-h"><i>Google Gemini</i></div>
+        <div id="ai-free">AKAUN PERCUMA</div>
+        <div id="ai-up"><img src="assets/stills/photo_placeholder.svg" alt="" /></div>
+        <div id="ai-prompt-lab">PROMPT</div>
+        <div id="ai-prompt"><span class="w">Tukarkan </span><span class="w">gambar </span><span class="w">ni </span><span class="w">jadi </span><span class="w">sketch </span><span class="w">line </span><span class="w">hitam </span><span class="w">putih, </span><span class="w">dan </span><span class="w">buang </span><span class="w">background.</span></div>
+      </div>
     </div>
+    <div class="beat" id="b3">
+      <div class="ba" id="ai-b"><img src="assets/stills/photo_placeholder.svg" alt="" /></div>
+      <div id="ai-x"></div>
+      <div id="ai-arrow">&rarr;</div>
+      <div class="ba" id="ai-a"><img src="assets/stills/sketch_crop.jpg" alt="" /></div>
+      <div class="ba-lab" id="ai-bl">ADA BACKGROUND</div>
+      <div class="ba-lab" id="ai-al">GARISAN RINGKAS</div>
+    </div>
+    <div class="beat" id="b4">
+      <div id="ai-count">AI boleh bagi <span style="color:#ffc83d">banyak versi</span></div>
+      <div class="v" id="v1"><img src="assets/stills/sketch_crop.jpg" alt="" /></div>
+      <div class="v" id="v2"><img src="assets/stills/sketch_crop.jpg" alt="" /></div>
+      <div class="v" id="v3"><img src="assets/stills/sketch_crop.jpg" alt="" /></div>
+      <div class="v" id="v4"><img src="assets/stills/sketch_crop.jpg" alt="" /></div>
+      <div id="ai-dl">&darr; DOWNLOAD</div>
+    </div>
+    <div class="hdr" id="ai-hdr"><div class="hdr-in"><span class="hdr-step">LANGKAH 1</span><span class="hdr-title">LAKARAN AI</span></div></div>
   </div>
   <script>
+    const C = {"start": 0.0, "dur": 24.204, "card": 0.0, "vo_a1": 0.3, "vo_a1_end": 4.507, "vo_a2": 4.857, "vo_a2_end": 8.57, "vo_a3": 8.92, "vo_a3_end": 13.818, "vo_a4": 14.168, "vo_a4_end": 19.824, "vo_a5": 20.174, "vo_a5_end": 23.804, "snap": 1.14, "jelas": 3.1, "cahaya": 3.86, "gemini": 6.657, "percuma": 7.577, "prompt": 9.24, "buang": 14.168, "ringkas": 17.648, "versi": 21.394, "pilih": 22.174, "download": 23.394};
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo(
-      "#ai-hdr .hdr-in",
-      { y: -30, opacity: 0, filter: "blur(8px)" },
-      { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" },
-      0.12,
-    );
-    // "take a photo"
-    tl.fromTo("#ai-left", { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.5, ease: "expo.out" }, 0.55);
-    tl.fromTo("#ai-label-l", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 0.75);
-    // "and let AI"
-    tl.fromTo("#ai-badge", { scale: 0, rotation: -30 }, { scale: 1, rotation: 0, duration: 0.45, ease: "back.out(1.8)" }, 1.62);
-    tl.fromTo("#ai-right", { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, 1.85);
-    // "...turn it into a clean line sketch": scan reveals the sketch top to bottom
-    tl.fromTo("#ai-reveal", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "none" }, 2.0);
-    tl.fromTo("#ai-scan", { y: 0 }, { y: 434, duration: 1.4, ease: "none" }, 2.0);
-    tl.to("#ai-scan", { opacity: 0, duration: 0.15 }, 3.4);
-    tl.fromTo("#ai-label-r", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 3.3);
-    // Card out (blur swap) -> real footage underneath
-    tl.to("#ai-card", { opacity: 0, filter: "blur(12px)", duration: 0.2, ease: "power2.in" }, 3.82);
-    tl.to("#ai-hdr .hdr-in", { opacity: 0, duration: 0.2, ease: "power2.in" }, 5.62);
+    const show = (sel, t) => tl.fromTo(sel, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power2.out" }, t);
+    const hide = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, t);
+    tl.fromTo("#ai-hdr .hdr-in", { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, 0.1);
+    // beat 1: snap a photo
+    show("#b1", 0.2);
+    tl.fromTo("#ai-phone", { scale: 0.85 }, { scale: 1, duration: 0.5, ease: "expo.out" }, 0.2);
+    tl.set("#ai-flash", { opacity: 0.9 }, C.snap);
+    tl.to("#ai-flash", { opacity: 0, duration: 0.3, ease: "power2.out" }, C.snap);
+    tl.fromTo("#ai-t1", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, C.jelas);
+    tl.fromTo("#ai-t2", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, C.cahaya);
+    hide("#b1", C.vo_a2 - 0.1);
+    // beat 2: Gemini + prompt
+    show("#b2", C.vo_a2);
+    tl.fromTo("#ai-up", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, C.gemini);
+    tl.fromTo("#ai-free", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, C.percuma);
+    tl.fromTo("#ai-prompt .w", { opacity: 0 }, { opacity: 1, duration: 0.05, stagger: Math.max(0.12, (C.vo_a3_end - C.prompt - 0.4) / 11) }, C.prompt + 0.25);
+    hide("#b2", C.vo_a4 - 0.1);
+    // beat 3: remove background
+    show("#b3", C.vo_a4);
+    tl.fromTo("#ai-x", { opacity: 0, scale: 1.1 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, C.buang + 0.2);
+    tl.fromTo("#ai-a", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "power2.inOut" }, C.buang + 0.4);
+    tl.fromTo("#ai-al", { opacity: 0 }, { opacity: 1, duration: 0.25 }, C.ringkas);
+    hide("#b3", C.vo_a5 - 0.1);
+    // beat 4: many versions, pick, download
+    show("#b4", C.vo_a5);
+    tl.fromTo("#ai-count", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, C.versi);
+    tl.fromTo(".v", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.5)", stagger: 0.08 }, C.vo_a5 + 0.1);
+    tl.to("#v2", { borderColor: "#ffc83d", scale: 1.06, duration: 0.3, ease: "back.out(2)" }, C.pilih);
+    tl.to(["#v1", "#v3", "#v4"], { opacity: 0.35, duration: 0.3 }, C.pilih);
+    tl.fromTo("#ai-dl", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.8)" }, C.download);
+    tl.to(["#b4", "#ai-hdr .hdr-in", "#ai-bg"], { opacity: 0, duration: 0.2, ease: "power2.in" }, C.dur - 0.25);
     window.__timelines["ai"] = tl;
   </script>
 </template>

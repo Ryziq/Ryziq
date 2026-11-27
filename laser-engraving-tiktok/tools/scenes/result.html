@@ -1,0 +1,35 @@
+<!-- RESULT + RECAP + CTA. VO r1..r3. -->
+<template>
+  <style>
+__COMMON_CSS__
+    #rs-scrim { position: absolute; left: 0; top: 0; width: 1080px; height: 1000px; background: linear-gradient(180deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.5) 60%, rgba(0, 0, 0, 0) 100%); opacity: 0; }
+    #rs-head { position: absolute; left: 120px; top: 340px; width: 768px; display: flex; justify-content: center; align-items: center; gap: 20px; font-family: "Archivo Black", sans-serif; font-size: 70px; line-height: 1; color: #fff; text-shadow: 0 8px 0 rgba(0, 0, 0, 0.45); }
+    #rs-head span { opacity: 0; }
+    #rs-w2 { color: #ff7b72; font-family: "Inter", sans-serif; font-weight: 900; }
+    #rs-w3 { color: #ffc83d; }
+    .rs-row { position: absolute; left: 140px; display: inline-flex; align-items: center; gap: 16px; padding: 10px 22px 10px 10px; border-radius: 16px; background: rgba(12, 12, 14, 0.88); font-family: "Inter", sans-serif; font-weight: 900; font-size: 32px; color: #fff; white-space: nowrap; opacity: 0; }
+    .rs-row b { display: inline-flex; align-items: center; justify-content: center; width: 50px; height: 50px; border-radius: 12px; background: #ffc83d; color: #111; }
+    #rs-r1 { top: 310px; } #rs-r2 { top: 390px; } #rs-r3 { top: 470px; } #rs-r4 { top: 550px; } #rs-r5 { top: 630px; }
+  </style>
+  <div id="root" data-composition-id="result" data-width="1080" data-height="1920">
+    <div id="rs-scrim"></div>
+    <div id="rs-head"><span id="rs-w1">GAMBAR</span><span id="rs-w2">&rarr;</span><span id="rs-w3">BRASS</span></div>
+    <div class="rs-row" id="rs-r1"><b>1</b>Lakaran AI (Gemini)</div>
+    <div class="rs-row" id="rs-r2"><b>2</b>Image Trace &amp; .SVG</div>
+    <div class="rs-row" id="rs-r3"><b>3</b>Import ke EzCad</div>
+    <div class="rs-row" id="rs-r4"><b>4</b>F1 = preview lampu merah</div>
+    <div class="rs-row" id="rs-r5"><b>5</b>F2 = mark</div>
+  </div>
+  <script>
+    const C = __CUES__;
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#rs-scrim", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.5);
+    tl.fromTo("#rs-w1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, C.gambar);
+    tl.fromTo("#rs-w2", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.3, ease: "expo.out" }, C.gambar + 0.5);
+    tl.fromTo("#rs-w3", { opacity: 0, scale: 1.4, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, C.brass);
+    tl.to("#rs-head span", { opacity: 0, y: -20, duration: 0.2, ease: "power2.in" }, C.still_tray - 0.2);
+    ["rc1", "rc2", "rc3", "rc4", "rc5"].forEach((k, i) =>
+      tl.fromTo("#rs-r" + (i + 1), { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, Math.max(C[k], C.still_tray + 0.1 * i)));
+    window.__timelines["result"] = tl;
+  </script>
+</template>

@@ -1,0 +1,61 @@
+<!-- GENERATED from tools/scenes/ by tools/build_edit.py (cue times come from the voice). -->
+<!-- OVERVIEW: course + the 4 steps, over the finished tray.
+     VO o1/o2: "Untuk subjek Surface Aesthetics of Machined Component ... Ada empat langkah ..." -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .hdr { position: absolute; left: 0; top: 300px; width: 1080px; display: flex; justify-content: center; }
+    .hdr-in { display: inline-flex; align-items: center; gap: 18px; padding: 14px 28px 14px 14px; border-radius: 22px; background: rgba(12, 12, 14, 0.88); opacity: 0; }
+    .hdr-step { padding: 8px 18px; border-radius: 14px; background: #ff3b30; color: #fff; font-family: "Inter", sans-serif; font-weight: 900; font-size: 32px; letter-spacing: 0.05em; }
+    .hdr-title { color: #fff; font-family: "Inter", sans-serif; font-weight: 900; font-size: 40px; }
+    .call { position: absolute; left: 120px; display: inline-flex; align-items: center; gap: 14px; padding: 14px 24px; border-radius: 18px; background: rgba(12, 12, 14, 0.9); border: 4px solid #ffc83d; color: #fff; font-family: "Inter", sans-serif; font-weight: 900; font-size: 38px; white-space: nowrap; opacity: 0; }
+    .call i { font-style: normal; color: #ffc83d; }
+    .center { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; }
+    .pill { display: inline-block; padding: 14px 26px; border-radius: 18px; background: rgba(12, 12, 14, 0.9); border: 4px solid #ffc83d; color: #fff; font-family: "Inter", sans-serif; font-weight: 900; font-size: 38px; white-space: nowrap; opacity: 0; }
+    .pill i { font-style: normal; color: #ffc83d; }
+    .pill.red { border-color: #ff3b30; }
+    .card { position: absolute; padding: 28px 34px; border-radius: 26px; background: rgba(12, 12, 14, 0.92); border: 4px solid #ffc83d; color: #fff; font-family: "Inter", sans-serif; opacity: 0; }
+    .card h3 { font-weight: 900; font-size: 38px; }
+    .card h3 i { font-style: normal; color: #ffc83d; }
+    .card p { margin-top: 10px; font-weight: 700; font-size: 30px; color: #ffc83d; }
+    .key { position: absolute; left: 420px; top: 470px; width: 240px; height: 250px; opacity: 0; }
+    .key-base { position: absolute; left: 0; top: 18px; width: 240px; height: 232px; border-radius: 34px; background: #8d8f96; }
+    .key-top { position: absolute; left: 0; top: 0; width: 240px; height: 232px; border-radius: 34px; background: linear-gradient(180deg, #ffffff 0%, #d9dbe0 100%); border: 3px solid #b9bcc4; display: flex; align-items: center; justify-content: center; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 104px; color: #1b1b1f; }
+    .key.red .key-base { background: #8a1f19; }
+    .key.red .key-top { background: linear-gradient(180deg, #ff6a5f 0%, #ff3b30 100%); border-color: #c92a21; color: #fff; }
+    .keylab { position: absolute; left: 0; top: 750px; width: 1080px; text-align: center; font-family: "Inter", sans-serif; font-weight: 900; font-size: 42px; color: #fff; text-shadow: 0 4px 0 rgba(0, 0, 0, 0.55), 0 0 20px rgba(0, 0, 0, 0.6); opacity: 0; }
+    .keylab i { font-style: normal; color: #ff5a4f; }
+
+    #ov-dim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 8, 10, 0.82) 0%, rgba(8, 8, 10, 0.7) 55%, rgba(8, 8, 10, 0.35) 100%); opacity: 0; }
+    #ov-title { position: absolute; left: 0; top: 300px; width: 1080px; text-align: center; font-family: "Archivo Black", sans-serif; font-size: 64px; line-height: 1.05; color: #fff; opacity: 0; }
+    #ov-title i { font-style: normal; color: #ffc83d; }
+    #ov-course { top: 450px; }
+    .ov-row { position: absolute; left: 190px; display: flex; align-items: center; gap: 22px; opacity: 0; }
+    .ov-row b { width: 78px; height: 78px; border-radius: 39px; background: #ff3b30; color: #fff; display: flex; align-items: center; justify-content: center; font-family: "Archivo Black", sans-serif; font-size: 40px; }
+    .ov-row span { font-family: "Inter", sans-serif; font-weight: 900; font-size: 46px; color: #fff; }
+    .ov-row small { display: block; font-family: "Inter", sans-serif; font-weight: 700; font-size: 28px; color: #ffc83d; }
+    #ov-r1 { top: 570px; } #ov-r2 { top: 680px; } #ov-r3 { top: 790px; } #ov-r4 { top: 900px; }
+  </style>
+  <div id="root" data-composition-id="overview" data-width="1080" data-height="1920">
+    <div id="ov-dim"></div>
+    <div id="ov-title">TUTORIAL<br /><i>LASER ENGRAVING</i></div>
+    <div class="center" id="ov-course"><span class="pill">BMIM3224 &middot; <i>Surface Aesthetics</i></span></div>
+    <div class="ov-row" id="ov-r1"><b>1</b><div><span>Lakaran AI</span><small>Google Gemini</small></div></div>
+    <div class="ov-row" id="ov-r2"><b>2</b><div><span>Illustrator</span><small>Image Trace &rarr; .SVG</small></div></div>
+    <div class="ov-row" id="ov-r3"><b>3</b><div><span>EzCad</span><small>import &amp; susun</small></div></div>
+    <div class="ov-row" id="ov-r4"><b>4</b><div><span>Laser</span><small>F1 preview &rarr; F2 mark</small></div></div>
+  </div>
+  <script>
+    const C = {"start": 0.0, "dur": 11.78, "still_tray": 0.0, "vo_o1": 0.3, "vo_o1_end": 5.86, "vo_o2": 6.21, "vo_o2_end": 10.28, "course": 1.08, "s1": 7.65, "s2": 8.21, "s3": 8.69, "s4": 9.79};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ov-dim", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 0.05);
+    tl.fromTo("#ov-title", { opacity: 0, filter: "blur(10px)", y: 20 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.3, ease: "expo.out" }, 0.25);
+    tl.fromTo("#ov-course .pill", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, C.course);
+    tl.to(["#ov-title", "#ov-course .pill"], { opacity: 0, y: -20, duration: 0.25, ease: "power2.in" }, C.vo_o2 - 0.3);
+    ["s1", "s2", "s3", "s4"].forEach((k, i) => {
+      tl.fromTo("#ov-r" + (i + 1), { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, C[k]);
+    });
+    tl.to([".ov-row", "#ov-dim"], { opacity: 0, duration: 0.25, ease: "power2.in" }, C.dur - 0.3);
+    window.__timelines["overview"] = tl;
+  </script>
+</template>

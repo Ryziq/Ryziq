@@ -17,5 +17,5 @@
     <rect x="350" y="690" width="60" height="110" rx="20"/>
   </g>
   <rect x="150" y="60" width="360" height="64" rx="32" fill="#000" opacity="0.55"/>
-  <text x="330" y="103" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="30" fill="#fff">YOUR PHOTO HERE</text>
+  <text x="330" y="103" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="30" fill="#fff">GAMBAR ASAL DI SINI</text>
 </svg>

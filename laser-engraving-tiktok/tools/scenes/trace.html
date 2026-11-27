@@ -1,0 +1,58 @@
+<!-- LANGKAH 2 - ILLUSTRATOR: Image Trace (Black & White, Threshold, Noise), stroke = line thickness, Expand. VO i1..i5. -->
+<template>
+  <style>
+__COMMON_CSS__
+    #tr-c1 { top: 460px; } #tr-c2 { top: 560px; }
+    #tr-th { left: 140px; top: 460px; width: 740px; }
+    #tr-track { position: relative; margin-top: 26px; width: 660px; height: 14px; border-radius: 7px; background: linear-gradient(90deg, #f2f2f2, #111); border: 2px solid #555; }
+    #tr-knob { position: absolute; left: 0; top: -15px; width: 40px; height: 40px; border-radius: 20px; background: #ffc83d; border: 4px solid #111; }
+    #tr-noise { top: 460px; }
+    #tr-st { left: 140px; top: 460px; width: 740px; height: 390px; }
+    .tr-line { position: absolute; left: 34px; width: 470px; border-radius: 20px; background: #ffc83d; }
+    #tr-l1 { top: 120px; height: 4px; } #tr-l2 { top: 172px; height: 12px; } #tr-l3 { top: 232px; height: 24px; }
+    .tr-lab { position: absolute; left: 525px; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 28px; color: #fff; }
+    #tr-lab1 { top: 104px; } #tr-lab2 { top: 160px; } #tr-lab3 { top: 226px; }
+    #tr-tip { position: absolute; left: 34px; top: 300px; font-family: "Inter", sans-serif; font-weight: 700; font-size: 30px; color: #ff8a80; }
+    #tr-ex { top: 470px; }
+    #tr-ex2 { top: 570px; }
+  </style>
+  <div id="root" data-composition-id="trace" data-width="1080" data-height="1920">
+    <div class="hdr" id="tr-hdr"><div class="hdr-in"><span class="hdr-step">LANGKAH 2</span><span class="hdr-title">ILLUSTRATOR</span></div></div>
+    <div class="call" id="tr-c1"><i>1</i> IMAGE TRACE</div>
+    <div class="call" id="tr-c2"><i>2</i> MOD: BLACK &amp; WHITE</div>
+    <div class="card" id="tr-th"><h3><i>3</i> THRESHOLD</h3><div id="tr-track"><div id="tr-knob"></div></div><p>Tinggi = lebih banyak hitam</p></div>
+    <div class="call" id="tr-noise"><i>4</i> NOISE &uarr; = titik kecil hilang</div>
+    <div class="card" id="tr-st">
+      <h3><i>5</i> STROKE = KETEBALAN GARISAN</h3>
+      <div class="tr-line" id="tr-l1"></div><div class="tr-line" id="tr-l2"></div><div class="tr-line" id="tr-l3"></div>
+      <div class="tr-lab" id="tr-lab1">nipis</div><div class="tr-lab" id="tr-lab2">sederhana</div><div class="tr-lab" id="tr-lab3">tebal</div>
+      <div id="tr-tip">Terlalu nipis = ukiran tak jelas</div>
+    </div>
+    <div class="call" id="tr-ex"><i>6</i> OBJECT &rarr; EXPAND</div>
+    <div class="call" id="tr-ex2">Trace jadi <i>vector</i> penuh</div>
+  </div>
+  <script>
+    const C = __CUES__;
+    const tl = gsap.timeline({ paused: true });
+    const IN = (sel, t) => tl.fromTo(sel, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, t);
+    const OUT = (sel, t) => tl.to(sel, { opacity: 0, duration: 0.18, ease: "power2.in" }, t);
+    tl.fromTo("#tr-hdr .hdr-in", { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, 0.1);
+    IN("#tr-c1", C.imagetrace);
+    IN("#tr-c2", C.bw);
+    OUT(["#tr-c1", "#tr-c2"], C.threshold - 0.2);
+    tl.fromTo("#tr-th", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.5)" }, C.threshold);
+    tl.fromTo("#tr-knob", { x: 60 }, { x: 560, duration: Math.max(0.8, C.vo_i2_end - C.threshold - 0.6), ease: "power2.inOut" }, C.threshold + 0.4);
+    OUT("#tr-th", C.noise - 0.2);
+    IN("#tr-noise", C.noise);
+    OUT("#tr-noise", C.stroke - 0.2);
+    tl.fromTo("#tr-st", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.5)" }, C.stroke);
+    tl.fromTo(".tr-line", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.45, ease: "power3.out", stagger: 0.12 }, C.stroke + 0.25);
+    tl.fromTo(".tr-lab", { opacity: 0 }, { opacity: 1, duration: 0.2, stagger: 0.12 }, C.stroke + 0.4);
+    tl.fromTo("#tr-tip", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, C.nipis);
+    OUT("#tr-st", C.expand - 0.25);
+    IN("#tr-ex", C.expand);
+    IN("#tr-ex2", C.expand + 0.6);
+    OUT(["#tr-ex", "#tr-ex2", "#tr-hdr .hdr-in"], C.dur - 0.25);
+    window.__timelines["trace"] = tl;
+  </script>
+</template>

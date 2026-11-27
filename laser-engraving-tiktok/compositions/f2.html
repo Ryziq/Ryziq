@@ -1,142 +1,68 @@
-<!-- F2 MARK (45.10-52.60). The payoff: real laser footage + its own sound after the VO.
-     VO: "Looks good? Press F2... and let the laser do the work." -->
+<!-- GENERATED from tools/scenes/ by tools/build_edit.py (cue times come from the voice). -->
+<!-- F2 = MARK: laser fires; safety warning; repeat passes for depth; real laser sound after the voice. VO m1..m3. -->
 <template>
   <style>
-    #root {
-      position: absolute;
-      inset: 0;
-    }
-    #f2-key {
-      position: absolute;
-      left: 420px;
-      top: 470px;
-      width: 240px;
-      height: 250px;
-    }
-    .key-base {
-      position: absolute;
-      left: 0;
-      top: 18px;
-      width: 240px;
-      height: 232px;
-      border-radius: 34px;
-      background: #8a1f19;
-    }
-    .key-top {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 240px;
-      height: 232px;
-      border-radius: 34px;
-      background: linear-gradient(180deg, #ff6a5f 0%, #ff3b30 100%);
-      border: 3px solid #c92a21;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: "JetBrains Mono", monospace;
-      font-weight: 700;
-      font-size: 104px;
-      color: #ffffff;
-    }
-    #f2-keylab {
-      position: absolute;
-      left: 0;
-      top: 750px;
-      width: 1080px;
-      text-align: center;
-      font-family: "Inter", sans-serif;
-      font-weight: 900;
-      font-size: 46px;
-      color: #fff;
-      text-shadow: 0 4px 0 rgba(0, 0, 0, 0.55), 0 0 20px rgba(0, 0, 0, 0.6);
-    }
-    #f2-keylab i {
-      font-style: normal;
-      color: #ff5a4f;
-    }
-    #f2-flash {
-      position: absolute;
-      inset: 0;
-      background: #ff3b30;
-      opacity: 0;
-    }
-    #f2-prog {
-      position: absolute;
-      left: 190px;
-      top: 320px;
-      width: 690px;
-      height: 120px;
-      padding: 18px 26px;
-      border-radius: 22px;
-      background: rgba(12, 12, 14, 0.88);
-    }
-    #f2-prog-txt {
-      font-family: "JetBrains Mono", monospace;
-      font-weight: 700;
-      font-size: 34px;
-      color: #fff;
-    }
-    #f2-prog-done {
-      opacity: 0;
-      position: absolute;
-      left: 26px;
-      top: 18px;
-      font-family: "JetBrains Mono", monospace;
-      font-weight: 700;
-      font-size: 34px;
-      color: #ffc83d;
-    }
-    #f2-track {
-      position: absolute;
-      left: 26px;
-      top: 72px;
-      width: 638px;
-      height: 18px;
-      border-radius: 9px;
-      background: rgba(255, 255, 255, 0.18);
-      overflow: hidden;
-    }
-    #f2-fill {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 638px;
-      height: 18px;
-      border-radius: 9px;
-      background: linear-gradient(90deg, #ff3b30, #ffc83d);
-    }
+    #root { position: absolute; inset: 0; }
+    .hdr { position: absolute; left: 0; top: 300px; width: 1080px; display: flex; justify-content: center; }
+    .hdr-in { display: inline-flex; align-items: center; gap: 18px; padding: 14px 28px 14px 14px; border-radius: 22px; background: rgba(12, 12, 14, 0.88); opacity: 0; }
+    .hdr-step { padding: 8px 18px; border-radius: 14px; background: #ff3b30; color: #fff; font-family: "Inter", sans-serif; font-weight: 900; font-size: 32px; letter-spacing: 0.05em; }
+    .hdr-title { color: #fff; font-family: "Inter", sans-serif; font-weight: 900; font-size: 40px; }
+    .call { position: absolute; left: 120px; display: inline-flex; align-items: center; gap: 14px; padding: 14px 24px; border-radius: 18px; background: rgba(12, 12, 14, 0.9); border: 4px solid #ffc83d; color: #fff; font-family: "Inter", sans-serif; font-weight: 900; font-size: 38px; white-space: nowrap; opacity: 0; }
+    .call i { font-style: normal; color: #ffc83d; }
+    .center { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; }
+    .pill { display: inline-block; padding: 14px 26px; border-radius: 18px; background: rgba(12, 12, 14, 0.9); border: 4px solid #ffc83d; color: #fff; font-family: "Inter", sans-serif; font-weight: 900; font-size: 38px; white-space: nowrap; opacity: 0; }
+    .pill i { font-style: normal; color: #ffc83d; }
+    .pill.red { border-color: #ff3b30; }
+    .card { position: absolute; padding: 28px 34px; border-radius: 26px; background: rgba(12, 12, 14, 0.92); border: 4px solid #ffc83d; color: #fff; font-family: "Inter", sans-serif; opacity: 0; }
+    .card h3 { font-weight: 900; font-size: 38px; }
+    .card h3 i { font-style: normal; color: #ffc83d; }
+    .card p { margin-top: 10px; font-weight: 700; font-size: 30px; color: #ffc83d; }
+    .key { position: absolute; left: 420px; top: 470px; width: 240px; height: 250px; opacity: 0; }
+    .key-base { position: absolute; left: 0; top: 18px; width: 240px; height: 232px; border-radius: 34px; background: #8d8f96; }
+    .key-top { position: absolute; left: 0; top: 0; width: 240px; height: 232px; border-radius: 34px; background: linear-gradient(180deg, #ffffff 0%, #d9dbe0 100%); border: 3px solid #b9bcc4; display: flex; align-items: center; justify-content: center; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 104px; color: #1b1b1f; }
+    .key.red .key-base { background: #8a1f19; }
+    .key.red .key-top { background: linear-gradient(180deg, #ff6a5f 0%, #ff3b30 100%); border-color: #c92a21; color: #fff; }
+    .keylab { position: absolute; left: 0; top: 750px; width: 1080px; text-align: center; font-family: "Inter", sans-serif; font-weight: 900; font-size: 42px; color: #fff; text-shadow: 0 4px 0 rgba(0, 0, 0, 0.55), 0 0 20px rgba(0, 0, 0, 0.6); opacity: 0; }
+    .keylab i { font-style: normal; color: #ff5a4f; }
+
+    #f2-flash { position: absolute; inset: 0; background: #ff3b30; opacity: 0; }
+    #f2-prog { position: absolute; left: 190px; top: 320px; width: 690px; height: 120px; padding: 18px 26px; border-radius: 22px; background: rgba(12, 12, 14, 0.88); opacity: 0; }
+    #f2-txt, #f2-done { position: absolute; left: 26px; top: 18px; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 34px; color: #fff; }
+    #f2-done { color: #ffc83d; opacity: 0; }
+    #f2-track { position: absolute; left: 26px; top: 72px; width: 638px; height: 18px; border-radius: 9px; background: rgba(255, 255, 255, 0.18); overflow: hidden; }
+    #f2-fill { position: absolute; left: 0; top: 0; width: 638px; height: 18px; border-radius: 9px; background: linear-gradient(90deg, #ff3b30, #ffc83d); }
+    #f2-warn { position: absolute; left: 160px; top: 500px; width: 720px; padding: 26px 30px; border-radius: 26px; background: #ffd400; color: #111; font-family: "Inter", sans-serif; font-weight: 900; font-size: 40px; line-height: 1.15; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55); opacity: 0; }
+    #f2-warn small { display: block; font-size: 28px; margin-bottom: 8px; }
+    #f2-rep { top: 500px; }
   </style>
   <div id="root" data-composition-id="f2" data-width="1080" data-height="1920">
     <div id="f2-flash"></div>
-    <div id="f2-key">
-      <div class="key-base"></div>
-      <div class="key-top" id="f2-keytop">F2</div>
-    </div>
-    <div id="f2-keylab"><i>F2</i> = MARK (laser fires)</div>
-    <div id="f2-prog" data-layout-allow-overlap>
-      <div id="f2-prog-txt">F2 &middot; MARKING...</div>
-      <div id="f2-prog-done">DONE!</div>
-      <div id="f2-track"><div id="f2-fill"></div></div>
-    </div>
+    <div class="key red" id="f2-key"><div class="key-base"></div><div class="key-top" id="f2-keytop">F2</div></div>
+    <div class="keylab" id="f2-keylab"><i>F2</i> = MARK (laser tembak)</div>
+    <div id="f2-prog" data-layout-allow-overlap><div id="f2-txt">F2 &middot; MENANDA...</div><div id="f2-done">SIAP!</div><div id="f2-track"><div id="f2-fill"></div></div></div>
+    <div id="f2-warn"><small>KESELAMATAN</small>JANGAN sentuh tray.<br />JANGAN tengok terus cahaya laser.</div>
+    <div class="center" id="f2-rep"><span class="pill">Ulang <i>mark</i> = ukiran lebih dalam</span></div>
   </div>
   <script>
+    const C = {"start": 0.0, "dur": 15.918, "f2_screen": 0.0, "f2_prog": 3.2, "f2_sparks": 9.966, "vo_m1": 0.2, "vo_m1_end": 4.954, "vo_m2": 5.304, "vo_m2_end": 9.616, "vo_m3": 9.966, "vo_m3_end": 12.718, "key": 1.42, "ukir": 3.38, "jangan": 6.464, "ulang": 11.386};
     const tl = gsap.timeline({ paused: true });
-    // "Looks good? Press F2" (F2 word at 1.00)
-    tl.fromTo("#f2-key", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 0.55);
-    tl.to("#f2-keytop", { y: 16, duration: 0.07, ease: "power2.in" }, 0.98);
-    tl.to("#f2-keytop", { y: 0, duration: 0.14, ease: "power2.out" }, 1.1);
-    tl.fromTo("#f2-keylab", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 1.12);
-    tl.to("#f2-key", { opacity: 0, duration: 0.16, ease: "power2.in" }, 1.86);
-    tl.to("#f2-keylab", { opacity: 0, duration: 0.16, ease: "power2.in" }, 2.45);
-    // Laser fires on the cut (2.00): red flash, then the marking bar fills in real time
-    tl.set("#f2-flash", { opacity: 0.42 }, 2.0);
-    tl.to("#f2-flash", { opacity: 0, duration: 0.35, ease: "power2.out" }, 2.0);
-    tl.fromTo("#f2-prog", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 2.5);
-    tl.fromTo("#f2-fill", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 4.8, ease: "none" }, 2.2);
-    tl.set("#f2-prog-txt", { opacity: 0 }, 7.0);
-    tl.set("#f2-prog-done", { opacity: 1 }, 7.0);
-    tl.to("#f2-prog", { opacity: 0, duration: 0.15, ease: "power2.in" }, 7.33);
+    tl.fromTo("#f2-key", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, C.key - 0.35);
+    tl.to("#f2-keytop", { y: 16, duration: 0.07, ease: "power2.in" }, C.key);
+    tl.to("#f2-keytop", { y: 0, duration: 0.14, ease: "power2.out" }, C.key + 0.12);
+    tl.fromTo("#f2-keylab", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, C.key + 0.15);
+    tl.to(["#f2-key", "#f2-keylab"], { opacity: 0, duration: 0.18, ease: "power2.in" }, Math.max(C.f2_prog, C.key + 1.6));
+    const p0 = Math.max(C.f2_prog, C.key + 1.6) + 0.2;
+    tl.fromTo("#f2-prog", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, p0);
+    tl.fromTo("#f2-fill", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: C.dur - 0.8 - p0, ease: "none" }, p0);
+    tl.set("#f2-txt", { opacity: 0 }, C.dur - 0.8);
+    tl.set("#f2-done", { opacity: 1 }, C.dur - 0.8);
+    tl.set("#f2-flash", { opacity: 0.35 }, C.f2_sparks);
+    tl.to("#f2-flash", { opacity: 0, duration: 0.35, ease: "power2.out" }, C.f2_sparks);
+    tl.fromTo("#f2-warn", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, C.jangan);
+    tl.to("#f2-warn", { opacity: 0, duration: 0.2 }, C.ulang - 0.25);
+    tl.fromTo("#f2-rep .pill", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, C.ulang);
+    tl.to("#f2-rep .pill", { opacity: 0, duration: 0.2 }, C.vo_m3_end + 0.6);
+    tl.to("#f2-prog", { opacity: 0, duration: 0.15, ease: "power2.in" }, C.dur - 0.2);
     window.__timelines["f2"] = tl;
   </script>
 </template>

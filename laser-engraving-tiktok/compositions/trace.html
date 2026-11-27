@@ -1,173 +1,81 @@
-<!-- STEP 2 - ILLUSTRATOR IMAGE TRACE (16.40-24.40).
-     VO: "Step two. Open it in Illustrator, run Image Trace in black and white,
-          and adjust the stroke, to set your line thickness." -->
+<!-- GENERATED from tools/scenes/ by tools/build_edit.py (cue times come from the voice). -->
+<!-- LANGKAH 2 - ILLUSTRATOR: Image Trace (Black & White, Threshold, Noise), stroke = line thickness, Expand. VO i1..i5. -->
 <template>
   <style>
-    #root {
-      position: absolute;
-      inset: 0;
-    }
-    .hdr {
-      position: absolute;
-      left: 0;
-      top: 300px;
-      width: 1080px;
-      display: flex;
-      justify-content: center;
-    }
-    .hdr-in {
-      display: inline-flex;
-      align-items: center;
-      gap: 18px;
-      padding: 14px 28px 14px 14px;
-      border-radius: 22px;
-      background: rgba(12, 12, 14, 0.88);
-    }
-    .hdr-step {
-      padding: 8px 18px;
-      border-radius: 14px;
-      background: #ff3b30;
-      color: #fff;
-      font-family: "Inter", sans-serif;
-      font-weight: 900;
-      font-size: 34px;
-      letter-spacing: 0.06em;
-    }
-    .hdr-title {
-      color: #fff;
-      font-family: "Inter", sans-serif;
-      font-weight: 900;
-      font-size: 44px;
-    }
-    .call {
-      position: absolute;
-      left: 120px;
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-      padding: 14px 24px;
-      border-radius: 18px;
-      background: rgba(12, 12, 14, 0.88);
-      border: 4px solid #ffc83d;
-      color: #fff;
-      font-family: "Inter", sans-serif;
-      font-weight: 900;
-      font-size: 40px;
-      white-space: nowrap;
-    }
-    .call i {
-      font-style: normal;
-      color: #ffc83d;
-    }
-    #tr-c1 {
-      top: 470px;
-    }
-    #tr-c2 {
-      top: 570px;
-    }
-    #tr-stroke {
-      position: absolute;
-      left: 140px;
-      top: 470px;
-      width: 740px;
-      height: 400px;
-      padding: 30px 36px;
-      border-radius: 26px;
-      background: rgba(12, 12, 14, 0.9);
-      border: 4px solid #ffc83d;
-    }
-    #tr-stroke-title {
-      font-family: "Inter", sans-serif;
-      font-weight: 900;
-      font-size: 44px;
-      color: #fff;
-    }
-    #tr-stroke-title i {
-      font-style: normal;
-      color: #ffc83d;
-    }
-    .tr-line {
-      position: absolute;
-      left: 36px;
-      width: 500px;
-      border-radius: 20px;
-      background: #ffc83d;
-    }
-    #tr-l1 {
-      top: 140px;
-      height: 4px;
-    }
-    #tr-l2 {
-      top: 190px;
-      height: 12px;
-    }
-    #tr-l3 {
-      top: 250px;
-      height: 24px;
-    }
-    .tr-lab {
-      position: absolute;
-      left: 560px;
-      font-family: "JetBrains Mono", monospace;
-      font-weight: 700;
-      font-size: 28px;
-      color: #fff;
-    }
-    #tr-lab1 {
-      top: 124px;
-    }
-    #tr-lab2 {
-      top: 178px;
-    }
-    #tr-lab3 {
-      top: 244px;
-    }
-    #tr-tip {
-      position: absolute;
-      left: 36px;
-      top: 310px;
-      font-family: "Inter", sans-serif;
-      font-weight: 700;
-      font-size: 32px;
-      color: #ffc83d;
-    }
+    #root { position: absolute; inset: 0; }
+    .hdr { position: absolute; left: 0; top: 300px; width: 1080px; display: flex; justify-content: center; }
+    .hdr-in { display: inline-flex; align-items: center; gap: 18px; padding: 14px 28px 14px 14px; border-radius: 22px; background: rgba(12, 12, 14, 0.88); opacity: 0; }
+    .hdr-step { padding: 8px 18px; border-radius: 14px; background: #ff3b30; color: #fff; font-family: "Inter", sans-serif; font-weight: 900; font-size: 32px; letter-spacing: 0.05em; }
+    .hdr-title { color: #fff; font-family: "Inter", sans-serif; font-weight: 900; font-size: 40px; }
+    .call { position: absolute; left: 120px; display: inline-flex; align-items: center; gap: 14px; padding: 14px 24px; border-radius: 18px; background: rgba(12, 12, 14, 0.9); border: 4px solid #ffc83d; color: #fff; font-family: "Inter", sans-serif; font-weight: 900; font-size: 38px; white-space: nowrap; opacity: 0; }
+    .call i { font-style: normal; color: #ffc83d; }
+    .center { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; }
+    .pill { display: inline-block; padding: 14px 26px; border-radius: 18px; background: rgba(12, 12, 14, 0.9); border: 4px solid #ffc83d; color: #fff; font-family: "Inter", sans-serif; font-weight: 900; font-size: 38px; white-space: nowrap; opacity: 0; }
+    .pill i { font-style: normal; color: #ffc83d; }
+    .pill.red { border-color: #ff3b30; }
+    .card { position: absolute; padding: 28px 34px; border-radius: 26px; background: rgba(12, 12, 14, 0.92); border: 4px solid #ffc83d; color: #fff; font-family: "Inter", sans-serif; opacity: 0; }
+    .card h3 { font-weight: 900; font-size: 38px; }
+    .card h3 i { font-style: normal; color: #ffc83d; }
+    .card p { margin-top: 10px; font-weight: 700; font-size: 30px; color: #ffc83d; }
+    .key { position: absolute; left: 420px; top: 470px; width: 240px; height: 250px; opacity: 0; }
+    .key-base { position: absolute; left: 0; top: 18px; width: 240px; height: 232px; border-radius: 34px; background: #8d8f96; }
+    .key-top { position: absolute; left: 0; top: 0; width: 240px; height: 232px; border-radius: 34px; background: linear-gradient(180deg, #ffffff 0%, #d9dbe0 100%); border: 3px solid #b9bcc4; display: flex; align-items: center; justify-content: center; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 104px; color: #1b1b1f; }
+    .key.red .key-base { background: #8a1f19; }
+    .key.red .key-top { background: linear-gradient(180deg, #ff6a5f 0%, #ff3b30 100%); border-color: #c92a21; color: #fff; }
+    .keylab { position: absolute; left: 0; top: 750px; width: 1080px; text-align: center; font-family: "Inter", sans-serif; font-weight: 900; font-size: 42px; color: #fff; text-shadow: 0 4px 0 rgba(0, 0, 0, 0.55), 0 0 20px rgba(0, 0, 0, 0.6); opacity: 0; }
+    .keylab i { font-style: normal; color: #ff5a4f; }
+
+    #tr-c1 { top: 460px; } #tr-c2 { top: 560px; }
+    #tr-th { left: 140px; top: 460px; width: 740px; }
+    #tr-track { position: relative; margin-top: 26px; width: 660px; height: 14px; border-radius: 7px; background: linear-gradient(90deg, #f2f2f2, #111); border: 2px solid #555; }
+    #tr-knob { position: absolute; left: 0; top: -15px; width: 40px; height: 40px; border-radius: 20px; background: #ffc83d; border: 4px solid #111; }
+    #tr-noise { top: 460px; }
+    #tr-st { left: 140px; top: 460px; width: 740px; height: 390px; }
+    .tr-line { position: absolute; left: 34px; width: 470px; border-radius: 20px; background: #ffc83d; }
+    #tr-l1 { top: 120px; height: 4px; } #tr-l2 { top: 172px; height: 12px; } #tr-l3 { top: 232px; height: 24px; }
+    .tr-lab { position: absolute; left: 525px; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 28px; color: #fff; }
+    #tr-lab1 { top: 104px; } #tr-lab2 { top: 160px; } #tr-lab3 { top: 226px; }
+    #tr-tip { position: absolute; left: 34px; top: 300px; font-family: "Inter", sans-serif; font-weight: 700; font-size: 30px; color: #ff8a80; }
+    #tr-ex { top: 470px; }
+    #tr-ex2 { top: 570px; }
   </style>
   <div id="root" data-composition-id="trace" data-width="1080" data-height="1920">
-    <div class="hdr" id="tr-hdr">
-      <div class="hdr-in"><span class="hdr-step">STEP 2</span><span class="hdr-title">ILLUSTRATOR</span></div>
-    </div>
+    <div class="hdr" id="tr-hdr"><div class="hdr-in"><span class="hdr-step">LANGKAH 2</span><span class="hdr-title">ILLUSTRATOR</span></div></div>
     <div class="call" id="tr-c1"><i>1</i> IMAGE TRACE</div>
-    <div class="call" id="tr-c2"><i>2</i> MODE: BLACK &amp; WHITE</div>
-    <div id="tr-stroke">
-      <div id="tr-stroke-title"><i>3</i> STROKE = LINE THICKNESS</div>
-      <div class="tr-line" id="tr-l1"></div>
-      <div class="tr-line" id="tr-l2"></div>
-      <div class="tr-line" id="tr-l3"></div>
-      <div class="tr-lab" id="tr-lab1">thin</div>
-      <div class="tr-lab" id="tr-lab2">medium</div>
-      <div class="tr-lab" id="tr-lab3">bold</div>
-      <div id="tr-tip">Thicker lines = bolder result</div>
+    <div class="call" id="tr-c2"><i>2</i> MOD: BLACK &amp; WHITE</div>
+    <div class="card" id="tr-th"><h3><i>3</i> THRESHOLD</h3><div id="tr-track"><div id="tr-knob"></div></div><p>Tinggi = lebih banyak hitam</p></div>
+    <div class="call" id="tr-noise"><i>4</i> NOISE &uarr; = titik kecil hilang</div>
+    <div class="card" id="tr-st">
+      <h3><i>5</i> STROKE = KETEBALAN GARISAN</h3>
+      <div class="tr-line" id="tr-l1"></div><div class="tr-line" id="tr-l2"></div><div class="tr-line" id="tr-l3"></div>
+      <div class="tr-lab" id="tr-lab1">nipis</div><div class="tr-lab" id="tr-lab2">sederhana</div><div class="tr-lab" id="tr-lab3">tebal</div>
+      <div id="tr-tip">Terlalu nipis = ukiran tak jelas</div>
     </div>
+    <div class="call" id="tr-ex"><i>6</i> OBJECT &rarr; EXPAND</div>
+    <div class="call" id="tr-ex2">Trace jadi <i>vector</i> penuh</div>
   </div>
   <script>
+    const C = {"start": 0.0, "dur": 23.705, "il_open": 0.0, "il_panel": 2.2, "il_traced": 14.039, "vo_i1": 0.2, "vo_i1_end": 4.514, "vo_i2": 4.814, "vo_i2_end": 9.497, "vo_i3": 9.797, "vo_i3_end": 13.739, "vo_i4": 14.039, "vo_i4_end": 19.53, "vo_i5": 19.83, "vo_i5_end": 23.305, "illustrator": 2.58, "imagetrace": 3.82, "bw": 5.674, "threshold": 7.154, "noise": 10.277, "stroke": 15.019, "nipis": 17.959, "expand": 21.01};
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo(
-      "#tr-hdr .hdr-in",
-      { y: -30, opacity: 0, filter: "blur(8px)" },
-      { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" },
-      0.1,
-    );
-    // "run Image Trace" (VO word at 3.29)
-    tl.fromTo("#tr-c1", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "expo.out" }, 3.28);
-    // "in black and white" (4.21)
-    tl.fromTo("#tr-c2", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "expo.out" }, 4.22);
-    tl.to(["#tr-c1", "#tr-c2"], { opacity: 0, duration: 0.2, ease: "power2.in" }, 5.7);
-    // "adjust the stroke, to set your line thickness" (5.9 -> 7.6)
-    tl.fromTo("#tr-stroke", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.5)" }, 5.92);
-    tl.fromTo(".tr-line", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.45, ease: "power3.out", stagger: 0.12 }, 6.2);
-    tl.fromTo(".tr-lab", { opacity: 0 }, { opacity: 1, duration: 0.2, stagger: 0.12 }, 6.35);
-    tl.fromTo("#tr-tip", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 6.5);
-    tl.to(["#tr-stroke", "#tr-hdr .hdr-in"], { opacity: 0, duration: 0.2, ease: "power2.in" }, 7.8);
+    const IN = (sel, t) => tl.fromTo(sel, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, t);
+    const OUT = (sel, t) => tl.to(sel, { opacity: 0, duration: 0.18, ease: "power2.in" }, t);
+    tl.fromTo("#tr-hdr .hdr-in", { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, 0.1);
+    IN("#tr-c1", C.imagetrace);
+    IN("#tr-c2", C.bw);
+    OUT(["#tr-c1", "#tr-c2"], C.threshold - 0.2);
+    tl.fromTo("#tr-th", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.5)" }, C.threshold);
+    tl.fromTo("#tr-knob", { x: 60 }, { x: 560, duration: Math.max(0.8, C.vo_i2_end - C.threshold - 0.6), ease: "power2.inOut" }, C.threshold + 0.4);
+    OUT("#tr-th", C.noise - 0.2);
+    IN("#tr-noise", C.noise);
+    OUT("#tr-noise", C.stroke - 0.2);
+    tl.fromTo("#tr-st", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.5)" }, C.stroke);
+    tl.fromTo(".tr-line", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.45, ease: "power3.out", stagger: 0.12 }, C.stroke + 0.25);
+    tl.fromTo(".tr-lab", { opacity: 0 }, { opacity: 1, duration: 0.2, stagger: 0.12 }, C.stroke + 0.4);
+    tl.fromTo("#tr-tip", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, C.nipis);
+    OUT("#tr-st", C.expand - 0.25);
+    IN("#tr-ex", C.expand);
+    IN("#tr-ex2", C.expand + 0.6);
+    OUT(["#tr-ex", "#tr-ex2", "#tr-hdr .hdr-in"], C.dur - 0.25);
     window.__timelines["trace"] = tl;
   </script>
 </template>

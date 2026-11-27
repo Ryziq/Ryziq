@@ -1,0 +1,110 @@
+<!-- HOOK (0.00-4.40). Frame 0 is the thumbnail: the finished tray + the headline already on screen.
+     VO: "Ini asalnya cuma gambar dalam phone... sekarang, dah terukir atas brass." -->
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #hk-scrim {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 820px;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.45) 55%, rgba(0, 0, 0, 0) 100%);
+    }
+    .hk-head {
+      position: absolute;
+      left: 0;
+      top: 330px;
+      width: 1080px;
+      text-align: center;
+    }
+    .hk-small {
+      display: block;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 48px;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      text-shadow: 0 4px 0 rgba(0, 0, 0, 0.5);
+    }
+    .hk-big {
+      display: block;
+      margin-top: 6px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 136px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: #ffc83d;
+      text-shadow: 0 8px 0 rgba(0, 0, 0, 0.45), 0 0 40px rgba(255, 170, 40, 0.35);
+    }
+    #hk-b {
+      opacity: 0;
+    }
+    #hk-underline {
+      position: absolute;
+      left: 290px;
+      top: 616px;
+      width: 500px;
+      height: 12px;
+      border-radius: 6px;
+      background: #ff3b30;
+      box-shadow: 0 0 24px #ff3b30, 0 0 6px #fff;
+    }
+    #hk-scan {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 8px;
+      background: #ff3b30;
+      box-shadow: 0 0 30px 8px rgba(255, 59, 48, 0.75), 0 0 4px #fff;
+      opacity: 0;
+    }
+    #hk-flash {
+      position: absolute;
+      inset: 0;
+      background: #fff6e0;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-scrim"></div>
+    <div id="hk-scan"></div>
+    <div id="hk-flash"></div>
+    <div class="hk-head" id="hk-a">
+      <span class="hk-small">INI ASALNYA CUMA</span>
+      <span class="hk-big">GAMBAR</span>
+    </div>
+    <div class="hk-head" id="hk-b" data-layout-allow-overlap>
+      <span class="hk-small">SEKARANG TERUKIR ATAS</span>
+      <span class="hk-big">BRASS</span>
+    </div>
+    <div id="hk-underline"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Headline A is on screen from frame 0 (thumbnail), no fade-in.
+    tl.set("#hk-underline", { scaleX: 0, transformOrigin: "0% 50%" }, 0);
+    // Laser scan line sweeps the traced sketch (0.60-2.10)
+    tl.set("#hk-scan", { opacity: 1, y: 700 }, 0.6);
+    tl.fromTo("#hk-scan", { y: 700 }, { y: 1500, duration: 1.45, ease: "none" }, 0.6);
+    tl.set("#hk-scan", { opacity: 0 }, 2.08);
+    // Laser fires: flash + headline rolls to B (slot-machine swap)
+    tl.set("#hk-flash", { opacity: 0.55 }, 2.1);
+    tl.to("#hk-flash", { opacity: 0, duration: 0.3, ease: "power2.out" }, 2.1);
+    tl.to("#hk-a", { y: -60, opacity: 0, filter: "blur(10px)", duration: 0.14, ease: "power3.in" }, 2.04);
+    tl.fromTo(
+      "#hk-b",
+      { y: 70, opacity: 0, filter: "blur(10px)" },
+      { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "expo.out" },
+      2.16,
+    );
+    tl.to("#hk-underline", { scaleX: 1, duration: 0.5, ease: "power3.out" }, 2.5);
+    // Leave clean into the intro
+    tl.to(["#hk-b", "#hk-underline", "#hk-scrim"], { opacity: 0, duration: 0.18, ease: "power2.in" }, 4.18);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

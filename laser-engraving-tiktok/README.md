@@ -1,38 +1,40 @@
 # laser-engraving-tiktok
 
-Edit TikTok (9:16, 60.8 s) untuk assignment laser engraving: gambar → AI sketch → Illustrator (Image Trace, SVG) → EzCad → F1 red light → F2 mark.
-Dibina guna [HyperFrames](https://hyperframes.heygen.com) (HTML → video).
+Edit TikTok (9:16, ~2:37) untuk tugasan **BMIM3224 Surface Aesthetics of Machined Component**: tutorial laser engraving dari gambar → AI sketch (Google Gemini) → Illustrator (Image Trace, SVG) → EzCad → F1 lampu merah → F2 mark.
+Dibina guna [HyperFrames](https://hyperframes.heygen.com) (HTML → video). Versi 2: VO, sari kata dan teks dalam Bahasa Melayu.
 
-- **Skrip, transkrip, senarai potongan, cue MG/SFX:** [`SCRIPT.md`](SCRIPT.md)
-- **Frame preview:** `preview/storyboard.jpg`
+- **Skrip, rujukan lecturer, apa yang perlu disemak:** [`SCRIPT.md`](SCRIPT.md)
+- **Masa setiap bahagian / shot / cue:** `tools/timeline.json` (dijana)
+- **Frame preview:** `preview/storyboard_v2.jpg`
 
-## Cara jalankan semula
+## Cara bina semula
 
-Perlu: Node 22+, FFmpeg, Python 3.
+Perlu: Node 22+, FFmpeg (dengan rubberband), Python 3, `pip install f5-tts faster-whisper`.
 
 ```bash
-# 1. Potong klip dari footage asal (IMG_6902.MOV, IMG_6903.MOV, IMG_6905.JPG)
+# 1. Potong footage asal (IMG_6902/6903/6904.MOV, IMG_6905.JPG)
 tools/prepare_clips.sh /path/ke/folder-footage
 
-# 2. (lepas tukar timing dalam tools/edl.py) generate semula index.html + caption
+# 2. Suara BM (Malaysian F5-TTS v3, mesolitica, CC-BY-NC-4.0), satu fail setiap baris
+#    ckpt: hf://mesolitica/Malaysian-F5-TTS-v3/checkpoints/model_220000.pt
+#    ref : sampel "husein" dari mesolitica/Malaysian-TTS-0.6B-v1 (24 kHz mono)
+python3 tools/tts_malay.py <ckpt.pt> <ref.wav>          # semua baris
+python3 tools/tts_malay.py <ckpt.pt> <ref.wav> a1 e4     # ulang baris tertentu
+#    lepas tu kemas kini assets/vo/ms/words.json (word timestamps Whisper untuk setiap baris)
+
+# 3. Jana index.html + compositions/ (scene template dalam tools/scenes/)
 python3 tools/build_edit.py
 
-# 3. Check, lepas tu preview dalam browser (Studio)
+# 4. Semak, kemudian preview resolusi rendah
 npx hyperframes@0.9.102 check
-npx hyperframes@0.9.102 preview
-
-# 4. Render PREVIEW resolusi rendah (ada badge preview + suara sementara)
-npx hyperframes@0.9.102 render -q draft -o preview/PREVIEW_draft_full.mp4
+npx hyperframes@0.9.102 render -q draft -o preview.mp4
 ```
 
-## Sebelum render FINAL (belum buat lagi)
+## Sebelum render FINAL (belum dibuat)
 
-1. Tukar suara AI: letak recording kau dalam `assets/vo/guide/` guna nama fail yang sama
-   (`03_step1.wav` … `11_cta.wav`; `01_hook.wav` pun), kemudian refresh `assets/vo/guide/words.json`
-   (word timestamp dari Whisper) dan jalankan `python3 tools/build_edit.py`, supaya caption ikut suara kau.
-2. Confirm nama / kursus dalam lower third: `VAR_VALUES` dalam `tools/build_edit.py`.
-3. (pilihan) Gambar asal → `assets/stills/photo.jpg`, dan tukar `src` untuk `#ai-photo` dalam `compositions/ai.html`.
-4. Tutup label preview: dalam `tools/build_edit.py` set `"enabled": false` pada host `#guides`, lepas tu build semula.
-5. `npx hyperframes@0.9.102 render -q delivery -o final.mp4`
+1. Semak `INTRO_PROGRAMME` dalam `tools/edl.py` ("BMIM, FTKIP, UTeM").
+2. (pilihan) Gambar asal → ganti `assets/stills/photo_placeholder.svg` dalam `tools/scenes/ai.html`.
+3. Tutup label preview: tukar `"enabled": true` → `false` pada host `#guides` dalam `tools/build_edit.py`, build semula.
+4. `npx hyperframes@0.9.102 render -q delivery -o final.mp4`
 
-SFX: Pixabay Content License (lihat `assets/sfx/CREDITS.md`). GSAP di-bundle dalam `assets/vendor/` (CDN tak boleh dicapai dalam sesetengah environment).
+SFX: Pixabay Content License (`assets/sfx/CREDITS.md`). GSAP dibundle dalam `assets/vendor/`.

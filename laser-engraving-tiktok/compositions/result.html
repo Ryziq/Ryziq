@@ -1,103 +1,58 @@
-<!-- RESULT + RECAP + CTA (52.60-60.80).
-     VO: "And that's it. From a photo, to a laser engraved brass tray."
-         "Would you engrave your own photo? Tell me in the comments!" -->
+<!-- GENERATED from tools/scenes/ by tools/build_edit.py (cue times come from the voice). -->
+<!-- RESULT + RECAP + CTA. VO r1..r3. -->
 <template>
   <style>
-    #root {
-      position: absolute;
-      inset: 0;
-    }
-    #rs-scrim {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 1080px;
-      height: 900px;
-      background: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.45) 60%, rgba(0, 0, 0, 0) 100%);
-    }
-    #rs-head {
-      position: absolute;
-      left: 0;
-      top: 340px;
-      width: 1080px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 26px;
-      font-family: "Archivo Black", sans-serif;
-      font-size: 104px;
-      line-height: 1;
-      color: #fff;
-      text-shadow: 0 8px 0 rgba(0, 0, 0, 0.45);
-    }
-    #rs-w2 {
-      color: #ff3b30;
-      font-family: "Inter", sans-serif;
-      font-weight: 900;
-    }
-    #rs-w3 {
-      color: #ffc83d;
-      text-shadow: 0 8px 0 rgba(0, 0, 0, 0.45), 0 0 40px rgba(255, 170, 40, 0.45);
-    }
-    .rs-row {
-      position: absolute;
-      left: 150px;
-      display: inline-flex;
-      align-items: center;
-      gap: 18px;
-      padding: 12px 24px 12px 12px;
-      border-radius: 18px;
-      background: rgba(12, 12, 14, 0.86);
-      font-family: "Inter", sans-serif;
-      font-weight: 900;
-      font-size: 36px;
-      color: #fff;
-      white-space: nowrap;
-    }
-    .rs-row b {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 56px;
-      height: 56px;
-      border-radius: 14px;
-      background: #ffc83d;
-      color: #111;
-      font-weight: 900;
-    }
-    #rs-r1 {
-      top: 320px;
-    }
-    #rs-r2 {
-      top: 410px;
-    }
-    #rs-r3 {
-      top: 500px;
-    }
-    #rs-r4 {
-      top: 590px;
-    }
+    #root { position: absolute; inset: 0; }
+    .hdr { position: absolute; left: 0; top: 300px; width: 1080px; display: flex; justify-content: center; }
+    .hdr-in { display: inline-flex; align-items: center; gap: 18px; padding: 14px 28px 14px 14px; border-radius: 22px; background: rgba(12, 12, 14, 0.88); opacity: 0; }
+    .hdr-step { padding: 8px 18px; border-radius: 14px; background: #ff3b30; color: #fff; font-family: "Inter", sans-serif; font-weight: 900; font-size: 32px; letter-spacing: 0.05em; }
+    .hdr-title { color: #fff; font-family: "Inter", sans-serif; font-weight: 900; font-size: 40px; }
+    .call { position: absolute; left: 120px; display: inline-flex; align-items: center; gap: 14px; padding: 14px 24px; border-radius: 18px; background: rgba(12, 12, 14, 0.9); border: 4px solid #ffc83d; color: #fff; font-family: "Inter", sans-serif; font-weight: 900; font-size: 38px; white-space: nowrap; opacity: 0; }
+    .call i { font-style: normal; color: #ffc83d; }
+    .center { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; }
+    .pill { display: inline-block; padding: 14px 26px; border-radius: 18px; background: rgba(12, 12, 14, 0.9); border: 4px solid #ffc83d; color: #fff; font-family: "Inter", sans-serif; font-weight: 900; font-size: 38px; white-space: nowrap; opacity: 0; }
+    .pill i { font-style: normal; color: #ffc83d; }
+    .pill.red { border-color: #ff3b30; }
+    .card { position: absolute; padding: 28px 34px; border-radius: 26px; background: rgba(12, 12, 14, 0.92); border: 4px solid #ffc83d; color: #fff; font-family: "Inter", sans-serif; opacity: 0; }
+    .card h3 { font-weight: 900; font-size: 38px; }
+    .card h3 i { font-style: normal; color: #ffc83d; }
+    .card p { margin-top: 10px; font-weight: 700; font-size: 30px; color: #ffc83d; }
+    .key { position: absolute; left: 420px; top: 470px; width: 240px; height: 250px; opacity: 0; }
+    .key-base { position: absolute; left: 0; top: 18px; width: 240px; height: 232px; border-radius: 34px; background: #8d8f96; }
+    .key-top { position: absolute; left: 0; top: 0; width: 240px; height: 232px; border-radius: 34px; background: linear-gradient(180deg, #ffffff 0%, #d9dbe0 100%); border: 3px solid #b9bcc4; display: flex; align-items: center; justify-content: center; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 104px; color: #1b1b1f; }
+    .key.red .key-base { background: #8a1f19; }
+    .key.red .key-top { background: linear-gradient(180deg, #ff6a5f 0%, #ff3b30 100%); border-color: #c92a21; color: #fff; }
+    .keylab { position: absolute; left: 0; top: 750px; width: 1080px; text-align: center; font-family: "Inter", sans-serif; font-weight: 900; font-size: 42px; color: #fff; text-shadow: 0 4px 0 rgba(0, 0, 0, 0.55), 0 0 20px rgba(0, 0, 0, 0.6); opacity: 0; }
+    .keylab i { font-style: normal; color: #ff5a4f; }
+
+    #rs-scrim { position: absolute; left: 0; top: 0; width: 1080px; height: 1000px; background: linear-gradient(180deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.5) 60%, rgba(0, 0, 0, 0) 100%); opacity: 0; }
+    #rs-head { position: absolute; left: 120px; top: 340px; width: 768px; display: flex; justify-content: center; align-items: center; gap: 20px; font-family: "Archivo Black", sans-serif; font-size: 70px; line-height: 1; color: #fff; text-shadow: 0 8px 0 rgba(0, 0, 0, 0.45); }
+    #rs-head span { opacity: 0; }
+    #rs-w2 { color: #ff7b72; font-family: "Inter", sans-serif; font-weight: 900; }
+    #rs-w3 { color: #ffc83d; }
+    .rs-row { position: absolute; left: 140px; display: inline-flex; align-items: center; gap: 16px; padding: 10px 22px 10px 10px; border-radius: 16px; background: rgba(12, 12, 14, 0.88); font-family: "Inter", sans-serif; font-weight: 900; font-size: 32px; color: #fff; white-space: nowrap; opacity: 0; }
+    .rs-row b { display: inline-flex; align-items: center; justify-content: center; width: 50px; height: 50px; border-radius: 12px; background: #ffc83d; color: #111; }
+    #rs-r1 { top: 310px; } #rs-r2 { top: 390px; } #rs-r3 { top: 470px; } #rs-r4 { top: 550px; } #rs-r5 { top: 630px; }
   </style>
   <div id="root" data-composition-id="result" data-width="1080" data-height="1920">
     <div id="rs-scrim"></div>
-    <div id="rs-head">
-      <span id="rs-w1">PHOTO</span><span id="rs-w2">&rarr;</span><span id="rs-w3">BRASS</span>
-    </div>
-    <div class="rs-row" id="rs-r1"><b>1</b>AI line sketch</div>
-    <div class="rs-row" id="rs-r2"><b>2</b>Image Trace &rarr; .SVG</div>
-    <div class="rs-row" id="rs-r3"><b>3</b>Import into EzCad</div>
-    <div class="rs-row" id="rs-r4"><b>4</b>F1 preview &rarr; F2 mark</div>
+    <div id="rs-head"><span id="rs-w1">GAMBAR</span><span id="rs-w2">&rarr;</span><span id="rs-w3">BRASS</span></div>
+    <div class="rs-row" id="rs-r1"><b>1</b>Lakaran AI (Gemini)</div>
+    <div class="rs-row" id="rs-r2"><b>2</b>Image Trace &amp; .SVG</div>
+    <div class="rs-row" id="rs-r3"><b>3</b>Import ke EzCad</div>
+    <div class="rs-row" id="rs-r4"><b>4</b>F1 = preview lampu merah</div>
+    <div class="rs-row" id="rs-r5"><b>5</b>F2 = mark</div>
   </div>
   <script>
+    const C = {"start": 0.0, "dur": 13.916, "rs_hand": 0.0, "still_tray": 5.2, "vo_r1": 0.3, "vo_r1_end": 4.499, "vo_r2": 4.899, "vo_r2_end": 10.777, "vo_r3": 11.177, "vo_r3_end": 13.016, "gambar": 1.78, "brass": 3.12, "rc1": 5.419, "rc2": 6.339, "rc3": 7.559, "rc4": 9.219, "rc5": 10.599, "komen": 12.297};
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#rs-scrim", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.9);
-    // "from a photo" (1.61) -> "to a laser engraved brass tray" (brass at 3.33)
-    tl.fromTo("#rs-w1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 1.58);
-    tl.fromTo("#rs-w2", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.3, ease: "expo.out" }, 2.3);
-    tl.fromTo("#rs-w3", { opacity: 0, scale: 1.4, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 3.3);
-    tl.to("#rs-head", { opacity: 0, y: -20, duration: 0.2, ease: "power2.in" }, 3.8);
-    // Cut to the final photo (4.00): recap, one row per step
-    tl.fromTo(".rs-row", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out", stagger: 0.3 }, 4.2);
+    tl.fromTo("#rs-scrim", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.5);
+    tl.fromTo("#rs-w1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, C.gambar);
+    tl.fromTo("#rs-w2", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.3, ease: "expo.out" }, C.gambar + 0.5);
+    tl.fromTo("#rs-w3", { opacity: 0, scale: 1.4, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, C.brass);
+    tl.to("#rs-head span", { opacity: 0, y: -20, duration: 0.2, ease: "power2.in" }, C.still_tray - 0.2);
+    ["rc1", "rc2", "rc3", "rc4", "rc5"].forEach((k, i) =>
+      tl.fromTo("#rs-r" + (i + 1), { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35, ease: "expo.out" }, Math.max(C[k], C.still_tray + 0.1 * i)));
     window.__timelines["result"] = tl;
   </script>
 </template>
