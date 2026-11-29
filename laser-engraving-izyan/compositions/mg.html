@@ -155,7 +155,7 @@
   </div>
   <script>
     const T = {"hook": 9.25, "intro_card": 3.55, "s1": 15.533, "illustrator": 23.203, "svg": 26.823, "sketch": 30.543, "trace": 31.933, "s2": 36.3, "import": 37.523, "sini": 42.45, "s3": 43.15, "param": 45.417, "power": 49.537, "speed": 51.35, "s4": 52.633, "f1": 57.49, "f2": 62.383, "mark": 63.333, "tl": 65.333, "res": 69.6, "beauty": 79.133, "end": 79.12, "walk": 14.0, "walk_end": 15.5333, "mark_end": 69.6, "beauty_end": 83.6333, "freeze": 85.2, "end_card": 84.95, "dur": 89.6, "sec_hook": 0.0, "secend_hook": 2.8, "sec_intro": 2.8, "secend_intro": 14.0, "sec_walk": 14.0, "secend_walk": 15.533, "sec_s1": 15.533, "secend_s1": 36.3, "sec_s2": 36.3, "secend_s2": 43.167, "sec_s3": 43.167, "secend_s3": 52.633, "sec_s4": 52.633, "secend_s4": 63.333, "sec_mark": 63.333, "secend_mark": 69.6, "sec_res": 69.6, "secend_res": 83.633, "sec_end": 83.633, "secend_end": 85.2, "sec_endcard": 85.2, "secend_endcard": 89.6};
-    const PREVIEW = true;
+    const PREVIEW = false;
     const tl = gsap.timeline({ paused: true });
     const IN = (sel, t, from) => tl.fromTo(sel, Object.assign({ opacity: 0, y: 24, scale: 0.94 }, from || {}), { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.7)", immediateRender: false }, t);
     const OUT = (sel, t) => tl.to(sel, { opacity: 0, y: -14, duration: 0.2, ease: "power2.in" }, t);
