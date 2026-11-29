@@ -1,0 +1,234 @@
+<!-- Motion graphics for the whole edit. Times (T) come from the real voice via tools/build.py. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; }
+    .flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    /* hook */
+    #hk { position: absolute; left: 0; top: 320px; width: 1080px; text-align: center; }
+    #hk-tag { display: inline-block; padding: 8px 18px; border-radius: 12px; background: #ffc83d; color: #111; font-weight: 900; font-size: 30px; letter-spacing: 0.06em; opacity: 0; }
+    .hk-line { display: block; margin-top: 10px; color: #fff; font-weight: 900; font-size: 100px; line-height: 1.0; letter-spacing: -0.02em; text-shadow: 0 6px 0 rgba(0, 0, 0, 0.55), 0 0 30px rgba(0, 0, 0, 0.6); opacity: 0; }
+    .hk-line i { font-style: normal; color: #ff5a4f; }
+    #hk-scan { position: absolute; left: 0; top: 700px; width: 8px; height: 560px; border-radius: 4px; background: #ff3b30; box-shadow: 0 0 24px 8px rgba(255, 59, 48, 0.75); opacity: 0; }
+    /* intro lower third */
+    #in-card { position: absolute; left: 120px; top: 300px; display: inline-flex; align-items: stretch; gap: 20px; padding: 18px 28px 20px 18px; border-radius: 20px; background: rgba(12, 12, 14, 0.86); opacity: 0; }
+    #in-bar { width: 10px; border-radius: 5px; background: #ffc83d; }
+    #in-name { display: block; font-weight: 900; font-size: 42px; line-height: 1.1; color: #fff; white-space: nowrap; }
+    .in-chip { display: inline-block; margin-top: 10px; margin-right: 8px; padding: 4px 12px; border-radius: 10px; background: #ffc83d; color: #111; font-weight: 900; font-size: 28px; }
+    .in-chip.dark { background: #fff; }
+    #in-course { display: block; margin-top: 8px; font-weight: 700; font-size: 28px; color: #fff; white-space: nowrap; }
+    #in-uni { display: block; margin-top: 4px; font-weight: 700; font-size: 28px; color: #ffc83d; }
+    /* overview */
+    #ov { position: absolute; left: 150px; top: 430px; width: 780px; padding: 30px 36px 34px; border-radius: 28px; background: rgba(12, 12, 14, 0.9); border: 4px solid #ffc83d; opacity: 0; }
+    #ov h2 { color: #fff; font-weight: 900; font-size: 46px; }
+    #ov h2 i { font-style: normal; color: #ffc83d; }
+    .ov-row { display: flex; align-items: center; gap: 18px; margin-top: 18px; color: #fff; font-weight: 800; font-size: 36px; opacity: 0; }
+    .ov-n { width: 54px; height: 54px; border-radius: 14px; background: #ff3b30; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 32px; flex: none; }
+    #spd { position: absolute; left: 700px; top: 300px; padding: 10px 20px; border-radius: 16px; background: rgba(12, 12, 14, 0.88); color: #ffc83d; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 40px; opacity: 0; }
+    #spd2 { position: absolute; left: 730px; top: 540px; padding: 10px 20px; border-radius: 16px; background: rgba(12, 12, 14, 0.88); color: #ffc83d; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 40px; opacity: 0; }
+    /* step headers */
+    .hdr { position: absolute; left: 0; top: 300px; width: 1080px; display: flex; justify-content: center; }
+    .hdr-in { display: inline-flex; align-items: center; gap: 18px; padding: 14px 28px 14px 14px; border-radius: 22px; background: rgba(12, 12, 14, 0.88); opacity: 0; }
+    .hdr-step { padding: 8px 18px; border-radius: 14px; background: #ff3b30; color: #fff; font-weight: 900; font-size: 32px; letter-spacing: 0.05em; }
+    .hdr-step.ok { background: #2fbf71; }
+    .hdr-title { color: #fff; font-weight: 900; font-size: 40px; white-space: nowrap; }
+    /* callout pills */
+    .center { position: absolute; left: 0; top: 430px; width: 1080px; display: flex; justify-content: center; }
+    .pill { display: inline-block; padding: 14px 26px; border-radius: 18px; background: rgba(12, 12, 14, 0.9); border: 4px solid #ffc83d; color: #fff; font-weight: 900; font-size: 40px; white-space: nowrap; opacity: 0; }
+    .pill i { font-style: normal; color: #ffc83d; }
+    .pill.red { border-color: #ff3b30; }
+    .pill.red i { color: #ff7b72; }
+    /* parameter card */
+    #pc { position: absolute; left: 120px; top: 430px; width: 520px; padding: 26px 30px 30px; border-radius: 26px; background: rgba(12, 12, 14, 0.92); border: 4px solid #ffc83d; opacity: 0; }
+    #pc h3 { color: #fff; font-weight: 900; font-size: 34px; }
+    #pc h3 span { color: #9a9aa2; font-weight: 700; font-size: 28px; }
+    .pc-row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 16px; padding: 10px 16px; border-radius: 14px; background: rgba(255, 255, 255, 0.08); opacity: 0; }
+    .pc-k { color: #fff; font-weight: 800; font-size: 36px; }
+    .pc-v { color: #ffc83d; font-weight: 900; font-size: 52px; }
+    .pc-v small { font-size: 28px; color: #fff; margin-left: 6px; }
+    /* keys */
+    .key { position: absolute; left: 420px; top: 470px; width: 240px; height: 250px; opacity: 0; }
+    .key-base { position: absolute; left: 0; top: 18px; width: 240px; height: 232px; border-radius: 34px; background: #8d8f96; }
+    .key-top { position: absolute; left: 0; top: 0; width: 240px; height: 232px; border-radius: 34px; background: linear-gradient(180deg, #ffffff 0%, #d9dbe0 100%); border: 3px solid #b9bcc4; display: flex; align-items: center; justify-content: center; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 104px; color: #1b1b1f; }
+    .key.red .key-base { background: #8a1f19; }
+    .key.red .key-top { background: linear-gradient(180deg, #ff6a5f 0%, #ff3b30 100%); border-color: #c92a21; color: #fff; }
+    .keylab { position: absolute; left: 0; top: 760px; width: 1080px; text-align: center; opacity: 0; }
+    .keylab span { display: inline-block; padding: 12px 24px; border-radius: 18px; background: rgba(12, 12, 14, 0.9); color: #fff; font-weight: 900; font-size: 40px; }
+    .keylab i { font-style: normal; color: #ff7b72; }
+    .keylab.w i { color: #ffc83d; }
+    /* marking */
+    #prog { position: absolute; left: 160px; top: 1110px; width: 760px; padding: 20px 26px 24px; border-radius: 22px; background: rgba(12, 12, 14, 0.88); opacity: 0; }
+    #prog-lab { color: #fff; font-weight: 900; font-size: 36px; }
+    #prog-lab i { font-style: normal; color: #ff7b72; }
+    #prog-track { margin-top: 14px; height: 22px; border-radius: 11px; background: rgba(255, 255, 255, 0.15); overflow: hidden; }
+    #prog-fill { width: 100%; height: 22px; border-radius: 11px; background: linear-gradient(90deg, #ff3b30, #ffc83d); transform-origin: 0 50%; transform: scaleX(0); }
+    /* result */
+    #rs { position: absolute; left: 170px; top: 430px; width: 740px; padding: 30px 34px 34px; border-radius: 28px; background: rgba(12, 12, 14, 0.88); border: 4px solid #2fbf71; text-align: center; opacity: 0; }
+    #rs h2 { color: #fff; font-weight: 900; font-size: 64px; }
+    #rs h2 i { font-style: normal; color: #2fbf71; }
+    #rs p { margin-top: 10px; color: #fff; font-weight: 800; font-size: 34px; }
+    #rs p.s { color: #ffc83d; font-size: 30px; }
+    /* end card */
+    #end-dim { position: absolute; inset: 0; background: rgba(8, 8, 10, 0.72); opacity: 0; }
+    #end { position: absolute; left: 0; top: 560px; width: 1080px; text-align: center; }
+    #end > * { opacity: 0; }
+    #end-ty { display: block; color: #fff; font-weight: 900; font-size: 104px; letter-spacing: -0.02em; text-shadow: 0 6px 0 rgba(0, 0, 0, 0.5); }
+    #end-name { display: block; margin-top: 26px; color: #ffc83d; font-weight: 900; font-size: 46px; }
+    #end-class { display: inline-block; margin-top: 16px; padding: 6px 16px; border-radius: 12px; background: #fff; color: #111; font-weight: 900; font-size: 30px; }
+    #end-course { display: block; margin-top: 18px; color: #fff; font-weight: 700; font-size: 30px; }
+    #end-uni { display: block; margin-top: 6px; color: #ffc83d; font-weight: 700; font-size: 30px; }
+    /* preview badge */
+    #pv { position: absolute; left: 40px; top: 70px; padding: 6px 14px; border-radius: 8px; background: #ff3b30; color: #fff; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 28px; letter-spacing: 0.04em; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="mg" data-width="1080" data-height="1920">
+    <div id="hk-scan"></div>
+    <div id="hk">
+      <span id="hk-tag">TUTORIAL &middot; MESIN LASER</span>
+      <span class="hk-line" id="hk-1">DARI GAMBAR</span>
+      <span class="hk-line" id="hk-2">KE UKIRAN <i>LASER</i></span>
+    </div>
+
+    <div id="in-card">
+      <div id="in-bar"></div>
+      <div>
+        <span id="in-name">__NAME__</span>
+        <span class="in-chip">__CLASS__</span><span class="in-chip dark">__CODE__</span>
+        <span id="in-course">__COURSE__</span>
+        <span id="in-uni">__UNI__</span>
+      </div>
+    </div>
+
+    <div id="spd">&#9193; 5&times;</div>
+    <div id="ov">
+      <h2><i>4</i> langkah, gambar &rarr; laser</h2>
+      <div class="ov-row" id="ov-1"><span class="ov-n">1</span>Adobe Illustrator &rarr; SVG</div>
+      <div class="ov-row" id="ov-2"><span class="ov-n">2</span>Import ke EzCad</div>
+      <div class="ov-row" id="ov-3"><span class="ov-n">3</span>Set parameter</div>
+      <div class="ov-row" id="ov-4"><span class="ov-n">4</span>F1 preview &middot; F2 mark</div>
+    </div>
+
+    <div class="hdr" id="h1"><div class="hdr-in"><span class="hdr-step">LANGKAH 1</span><span class="hdr-title">Adobe Illustrator</span></div></div>
+    <div class="hdr" id="h2"><div class="hdr-in"><span class="hdr-step">LANGKAH 2</span><span class="hdr-title">Import ke EzCad</span></div></div>
+    <div class="hdr" id="h3"><div class="hdr-in"><span class="hdr-step">LANGKAH 3</span><span class="hdr-title">Set parameter</span></div></div>
+    <div class="hdr" id="h4"><div class="hdr-in"><span class="hdr-step">LANGKAH 4</span><span class="hdr-title">F1 preview &middot; F2 mark</span></div></div>
+    <div class="hdr" id="hm"><div class="hdr-in"><span class="hdr-step">LASER</span><span class="hdr-title">Sedang mengukir&hellip;</span></div></div>
+    <div class="hdr" id="hr"><div class="hdr-in"><span class="hdr-step ok">HASIL</span><span class="hdr-title">Ukiran atas tray</span></div></div>
+
+    <div class="center" id="c-ai"><span class="pill">Buka dalam <i>Adobe Illustrator</i></span></div>
+    <div class="center" id="c-svg"><span class="pill">Convert &rarr; <i>SVG file</i></span></div>
+    <div class="center" id="c-sk"><span class="pill">Image Trace &rarr; <i>sketch art</i></span></div>
+    <div class="center" id="c-imp"><span class="pill">File &#9656; <i>Import Vector File</i></span></div>
+    <div class="center" id="c-ok"><span class="pill">&#10003; Gambar masuk <i>workspace</i></span></div>
+    <div class="center" id="c-warn"><span class="pill red">&#9888; Jangan pandang <i>cahaya laser</i></span></div>
+
+    <div id="pc">
+      <h3>Mark parameter <span>&middot; EzCad</span></h3>
+      <div class="pc-row" id="pc-1"><span class="pc-k">Power</span><span class="pc-v">70<small>%</small></span></div>
+      <div class="pc-row" id="pc-2"><span class="pc-k">Speed</span><span class="pc-v">400<small>mm/s</small></span></div>
+    </div>
+
+    <div class="key" id="k1"><div class="key-base"></div><div class="key-top">F1</div></div>
+    <div class="keylab w" id="kl1"><span>F1 = <i>Red light</i> &middot; preview</span></div>
+    <div class="key red" id="k2"><div class="key-base"></div><div class="key-top">F2</div></div>
+    <div class="keylab" id="kl2"><span>F2 = <i>Mark</i> &middot; laser mula</span></div>
+
+    <div id="spd2">&#9193; 8&times;</div>
+    <div id="prog"><div id="prog-lab">Laser sedang <i>mengukir</i>&hellip;</div><div id="prog-track"><div id="prog-fill"></div></div></div>
+
+    <div id="rs">
+      <h2>Siap! <i>&#10003;</i></h2>
+      <p>Gambar &rarr; ukiran laser atas tray</p>
+      <p class="s">Power 70% &middot; Speed 400 mm/s</p>
+    </div>
+
+    <div id="end-dim"></div>
+    <div id="end">
+      <span id="end-ty">Terima kasih!</span>
+      <span id="end-name">__NAME__</span>
+      <span id="end-class">__CLASS__</span>
+      <span id="end-course">__CODE__ &middot; __COURSE__</span>
+      <span id="end-uni">__UNI__</span>
+    </div>
+
+    <div class="flash" id="fl"></div>
+    <div id="pv">PREVIEW &middot; BELUM FINAL</div>
+  </div>
+  <script>
+    const T = __T__;
+    const PREVIEW = __PREVIEW__;
+    const tl = gsap.timeline({ paused: true });
+    const IN = (sel, t, from) => tl.fromTo(sel, Object.assign({ opacity: 0, y: 24, scale: 0.94 }, from || {}), { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.7)", immediateRender: false }, t);
+    const OUT = (sel, t) => tl.to(sel, { opacity: 0, y: -14, duration: 0.2, ease: "power2.in" }, t);
+    const SHOW = (sel, a, b, from) => { IN(sel, a, from); OUT(sel, b - 0.2); };
+    const FLASH = (t, o) => { tl.set("#fl", { opacity: o || 0.8 }, t); tl.to("#fl", { opacity: 0, duration: 0.28, ease: "power2.out" }, t); };
+
+    tl.set("#pv", { opacity: PREVIEW ? 1 : 0 }, 0);
+
+    // HOOK
+    FLASH(0, 0.9);
+    IN("#hk-tag", 0.12);
+    tl.fromTo("#hk-1", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out", immediateRender: false }, 0.25);
+    tl.fromTo("#hk-2", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out", immediateRender: false }, 0.5);
+    tl.set("#hk-scan", { opacity: 1 }, 0.35);
+    tl.fromTo("#hk-scan", { x: 110 }, { x: 960, duration: 1.4, ease: "power1.inOut", immediateRender: false }, 0.35);
+    tl.set("#hk-scan", { opacity: 0 }, 1.76);
+    tl.to("#hk", { opacity: 0, y: -30, duration: 0.22, ease: "power2.in" }, T.sec_intro - 0.24);
+    FLASH(T.sec_intro, 0.5);
+
+    // INTRO card
+    tl.fromTo("#in-card", { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "expo.out", immediateRender: false }, T.intro_card);
+    tl.fromTo("#in-bar", { scaleY: 0 }, { scaleY: 1, duration: 0.35, ease: "power3.out", immediateRender: false }, T.intro_card + 0.08);
+    tl.to("#in-card", { x: -40, opacity: 0, duration: 0.25, ease: "power3.in" }, T.sec_walk - 0.4);
+
+    // WALK + overview
+    SHOW("#spd", T.walk, T.walk_end, { scale: 0.6 });
+    IN("#ov", T.walk + 0.1);
+    ["#ov-1", "#ov-2", "#ov-3", "#ov-4"].forEach((s, i) => tl.fromTo(s, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out", immediateRender: false }, T.walk + 0.35 + i * 0.28));
+    OUT("#ov", T.sec_s1 + 2.6);
+
+    // STEP 1
+    SHOW("#h1 .hdr-in", T.sec_s1 + 2.75, T.secend_s1);
+    SHOW("#c-ai .pill", T.illustrator, T.svg - 0.05);
+    SHOW("#c-svg .pill", T.svg, T.sketch - 0.05);
+    SHOW("#c-sk .pill", T.sketch, T.secend_s1 - 0.1);
+    // STEP 2
+    SHOW("#h2 .hdr-in", T.sec_s2 + 0.15, T.secend_s2);
+    SHOW("#c-imp .pill", T.import, T.sini - 0.05);
+    SHOW("#c-ok .pill", T.sini, T.secend_s2 + 1.0);
+    // STEP 3
+    SHOW("#h3 .hdr-in", T.sec_s3 + 0.15, T.secend_s3);
+    SHOW("#pc", T.param, T.secend_s3, { x: -40, y: 0 });
+    tl.fromTo("#pc-1", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.28, ease: "back.out(1.6)", immediateRender: false }, T.power);
+    tl.fromTo("#pc-1", { backgroundColor: "rgba(255,200,61,0.45)" }, { backgroundColor: "rgba(255,255,255,0.08)", duration: 0.9, immediateRender: false }, T.power + 0.1);
+    tl.fromTo("#pc-2", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.28, ease: "back.out(1.6)", immediateRender: false }, T.speed);
+    tl.fromTo("#pc-2", { backgroundColor: "rgba(255,200,61,0.45)" }, { backgroundColor: "rgba(255,255,255,0.08)", duration: 0.9, immediateRender: false }, T.speed + 0.1);
+    // STEP 4
+    SHOW("#h4 .hdr-in", T.sec_s4 + 0.15, T.f1 - 0.2);
+    const KEY = (k, lab, t, end) => {
+      tl.fromTo(k, { opacity: 0, y: -60, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, t - 0.3);
+      tl.to(k + " .key-top", { y: 16, duration: 0.07, ease: "power2.in" }, t);
+      tl.to(k + " .key-top", { y: 0, duration: 0.16, ease: "power2.out" }, t + 0.09);
+      IN(lab, t + 0.1);
+      OUT(k, end); OUT(lab, end);
+    };
+    KEY("#k1", "#kl1", T.f1, T.f1 + 2.9);
+    KEY("#k2", "#kl2", T.f2, T.mark + 1.3);
+    // MARKING
+    FLASH(T.mark, 0.55);
+    SHOW("#hm .hdr-in", T.mark + 0.1, T.mark_end);
+    SHOW("#c-warn .pill", T.mark + 1.5, T.mark_end - 0.4);
+    SHOW("#spd2", T.tl, T.mark_end, { scale: 0.6 });
+    IN("#prog", T.mark + 0.2);
+    tl.fromTo("#prog-fill", { scaleX: 0 }, { scaleX: 1, duration: T.mark_end - T.mark - 0.5, ease: "none", immediateRender: false }, T.mark + 0.3);
+    OUT("#prog", T.mark_end);
+    // RESULT
+    SHOW("#hr .hdr-in", T.res + 0.15, T.beauty);
+    FLASH(T.beauty, 0.6);
+    SHOW("#rs", T.beauty + 0.2, T.beauty_end, { scale: 0.85 });
+    // END CARD
+    tl.to("#end-dim", { opacity: 1, duration: 0.5, ease: "power2.out" }, T.end_card);
+    ["#end-ty", "#end-name", "#end-class", "#end-course", "#end-uni"].forEach((s, i) =>
+      tl.fromTo(s, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)", immediateRender: false }, T.end_card + 0.1 + i * 0.12));
+    tl.set("#root", { opacity: 1 }, T.dur - 0.01);
+    window.__timelines["mg"] = tl;
+  </script>
+</template>

@@ -1,0 +1,243 @@
+{
+ "duration": 89.6,
+ "cues": {
+  "hook": 9.25,
+  "intro_card": 3.55,
+  "s1": 15.533,
+  "illustrator": 23.203,
+  "svg": 26.823,
+  "sketch": 30.543,
+  "trace": 31.933,
+  "s2": 36.3,
+  "import": 37.523,
+  "sini": 42.45,
+  "s3": 43.15,
+  "param": 45.417,
+  "power": 49.537,
+  "speed": 51.35,
+  "s4": 52.633,
+  "f1": 57.49,
+  "f2": 62.383,
+  "mark": 63.333,
+  "tl": 65.333,
+  "res": 69.6,
+  "beauty": 79.133,
+  "end": 79.12,
+  "walk": 14.0,
+  "walk_end": 15.5333,
+  "mark_end": 69.6,
+  "beauty_end": 83.6333,
+  "freeze": 85.2,
+  "end_card": 84.95,
+  "dur": 89.6,
+  "sec_hook": 0.0,
+  "secend_hook": 2.8,
+  "sec_intro": 2.8,
+  "secend_intro": 14.0,
+  "sec_walk": 14.0,
+  "secend_walk": 15.533,
+  "sec_s1": 15.533,
+  "secend_s1": 36.3,
+  "sec_s2": 36.3,
+  "secend_s2": 43.167,
+  "sec_s3": 43.167,
+  "secend_s3": 52.633,
+  "sec_s4": 52.633,
+  "secend_s4": 63.333,
+  "sec_mark": 63.333,
+  "secend_mark": 69.6,
+  "sec_res": 69.6,
+  "secend_res": 83.633,
+  "sec_end": 83.633,
+  "secend_end": 85.2,
+  "sec_endcard": 85.2,
+  "secend_endcard": 89.6
+ },
+ "captions": [
+  [
+   2.96,
+   4.07,
+   "Assalamualaikum,"
+  ],
+  [
+   4.14,
+   5.34,
+   "saya <b>Muhammad Izzan Safwan</b>"
+  ],
+  [
+   5.36,
+   7.94,
+   "dari <b>3 BMIM S2K1</b>."
+  ],
+  [
+   7.96,
+   9.82,
+   "Hari ini saya nak explain"
+  ],
+  [
+   9.84,
+   11.57,
+   "cara-cara menggunakan"
+  ],
+  [
+   11.8,
+   14.17,
+   "<b>mesin laser engrave</b>."
+  ],
+  [
+   15.88,
+   18.46,
+   "So, mula-mula, first of all,"
+  ],
+  [
+   18.48,
+   20.53,
+   "kita pilih gambar"
+  ],
+  [
+   20.88,
+   23.14,
+   "dan masukkan ke dalam"
+  ],
+  [
+   23.16,
+   24.64,
+   "<b>Adobe Illustrator</b>"
+  ],
+  [
+   24.66,
+   26.54,
+   "untuk convert gambar tu"
+  ],
+  [
+   26.56,
+   27.6,
+   "menjadi <b>SVG file</b>"
+  ],
+  [
+   27.62,
+   30.24,
+   "dan edit gambar tu"
+  ],
+  [
+   30.26,
+   31.02,
+   "ke <b>sketch art</b>,"
+  ],
+  [
+   31.04,
+   32.76,
+   "supaya outline-outline"
+  ],
+  [
+   32.78,
+   33.92,
+   "daripada gambar tu keluar"
+  ],
+  [
+   33.94,
+   36.14,
+   "untuk dibawa ke <b>laser</b>."
+  ],
+  [
+   36.16,
+   37.53,
+   "Dan second,"
+  ],
+  [
+   37.64,
+   39.63,
+   "import gambar daripada"
+  ],
+  [
+   39.65,
+   40.66,
+   "<b>SVG file</b> tadi,"
+  ],
+  [
+   40.68,
+   42.4,
+   "dan akan keluar gambar tu"
+  ],
+  [
+   42.42,
+   43.16,
+   "dekat sini."
+  ],
+  [
+   43.18,
+   45.36,
+   "Dan lepas tu kita akan set"
+  ],
+  [
+   45.38,
+   46.52,
+   "<b>parameter</b> machine,"
+  ],
+  [
+   46.54,
+   47.89,
+   "power berapa."
+  ],
+  [
+   48.2,
+   49.44,
+   "Kat sini saya menggunakan"
+  ],
+  [
+   49.46,
+   50.52,
+   "<b>power 70</b>"
+  ],
+  [
+   50.54,
+   52.5,
+   "dan <b>speed 400</b>."
+  ],
+  [
+   52.52,
+   54.24,
+   "So lepas kita siap"
+  ],
+  [
+   54.26,
+   55.76,
+   "setting parameter semua,"
+  ],
+  [
+   55.78,
+   57.8,
+   "kita akan menggunakan <b>F1</b>"
+  ],
+  [
+   57.82,
+   59.34,
+   "untuk tujuan marking."
+  ],
+  [
+   59.36,
+   61.88,
+   "Lepas tu kita akan jalan terus"
+  ],
+  [
+   61.9,
+   63.59,
+   "menggunakan <b>F2</b>."
+  ],
+  [
+   71.21,
+   74.88,
+   "So, ini adalah hasil daripada"
+  ],
+  [
+   75.23,
+   78.83,
+   "<b>laser engraving</b> tadi."
+  ],
+  [
+   83.93,
+   85.26,
+   "Sekian, terima kasih."
+  ]
+ ]
+}

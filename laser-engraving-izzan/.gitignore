@@ -1,0 +1,10 @@
+# Regenerable from the raw footage with tools/cuts.py
+assets/base.mp4
+assets/base_audio.wav
+assets/.work/
+# Rendered previews / finals (share them, don't commit them)
+*.mp4
+# HyperFrames working files
+.hyperframes/
+node_modules/
+__pycache__/
