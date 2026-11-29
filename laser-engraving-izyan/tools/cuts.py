@@ -3,7 +3,7 @@
 
 Usage:  python3 tools/cuts.py /path/to/raw-folder
   raw-folder holds IMG_6998.MOV, IMG_1219.MOV and "UTEM 2.m4a".
-Writes  assets/base.mp4         (1080x1920, 30 fps, video only)
+Writes  assets/base.mp4         (1080x1920, 60 fps, video only)
         assets/base_audio.wav   (48 kHz stereo; voice + room sound, sample-exact with the video)
         tools/map.json          (where every segment lands in the output)
 Video and audio of each segment are cut at the same source times (the mic is shifted by MIC_OFFSET),
@@ -90,7 +90,7 @@ for i, row in enumerate(edl.SEGMENTS):
         vf += f",tpad=stop_mode=clone:stop_duration={freeze}"
     vpath = f"{W}/v{i:02d}.mp4"
     ff("-ss", f"{a:.3f}", "-t", f"{b - a + 0.5:.3f}", "-i", SRC[src], "-an", "-vf", vf, "-frames:v", str(n_play + n_free),
-       "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-g", "30", "-keyint_min", "30", "-sc_threshold", "0",
+       "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-g", str(edl.FPS), "-keyint_min", str(edl.FPS), "-sc_threshold", "0",
        "-video_track_timescale", "15360", vpath)
     listing.write(f"file 'v{i:02d}.mp4'\n")
 

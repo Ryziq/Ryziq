@@ -10,7 +10,7 @@ Every SEGMENT is cut from the video and from its audio at the SAME source times,
 matches the picture. All times below are IMG_6998 / IMG_1219 video times in seconds.
 """
 
-FPS = 30
+FPS = 60
 MIC_OFFSET = 0.236
 
 NAME = "Muhammad Izyan Safwan"

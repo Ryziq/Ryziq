@@ -1,5 +1,5 @@
 {
- "duration": 89.6,
+ "duration": 89.5833,
  "cues": {
   "hook": 9.25,
   "intro_card": 3.55,
@@ -8,28 +8,28 @@
   "svg": 26.823,
   "sketch": 30.543,
   "trace": 31.933,
-  "s2": 36.3,
-  "import": 37.523,
-  "sini": 42.45,
-  "s3": 43.15,
-  "param": 45.417,
-  "power": 49.537,
-  "speed": 51.35,
+  "s2": 36.283,
+  "import": 37.507,
+  "sini": 42.433,
+  "s3": 43.133,
+  "param": 45.383,
+  "power": 49.503,
+  "speed": 51.333,
   "s4": 52.633,
-  "f1": 57.49,
+  "f1": 57.473,
   "f2": 62.383,
   "mark": 63.333,
   "tl": 65.333,
-  "res": 69.6,
-  "beauty": 79.133,
-  "end": 79.12,
+  "res": 69.583,
+  "beauty": 79.1,
+  "end": 79.103,
   "walk": 14.0,
   "walk_end": 15.5333,
-  "mark_end": 69.6,
-  "beauty_end": 83.6333,
-  "freeze": 85.2,
-  "end_card": 84.95,
-  "dur": 89.6,
+  "mark_end": 69.5833,
+  "beauty_end": 83.6,
+  "freeze": 85.183,
+  "end_card": 84.933,
+  "dur": 89.5833,
   "sec_hook": 0.0,
   "secend_hook": 2.8,
   "sec_intro": 2.8,
@@ -37,21 +37,21 @@
   "sec_walk": 14.0,
   "secend_walk": 15.533,
   "sec_s1": 15.533,
-  "secend_s1": 36.3,
-  "sec_s2": 36.3,
-  "secend_s2": 43.167,
-  "sec_s3": 43.167,
+  "secend_s1": 36.283,
+  "sec_s2": 36.283,
+  "secend_s2": 43.133,
+  "sec_s3": 43.133,
   "secend_s3": 52.633,
   "sec_s4": 52.633,
   "secend_s4": 63.333,
   "sec_mark": 63.333,
-  "secend_mark": 69.6,
-  "sec_res": 69.6,
-  "secend_res": 83.633,
-  "sec_end": 83.633,
-  "secend_end": 85.2,
-  "sec_endcard": 85.2,
-  "secend_endcard": 89.6
+  "secend_mark": 69.583,
+  "sec_res": 69.583,
+  "secend_res": 83.6,
+  "sec_end": 83.6,
+  "secend_end": 85.183,
+  "sec_endcard": 85.183,
+  "secend_endcard": 89.583
  },
  "captions": [
   [
@@ -141,61 +141,61 @@
   ],
   [
    36.16,
-   37.53,
+   37.51,
    "Dan second,"
   ],
   [
-   37.64,
-   39.63,
+   37.62,
+   39.61,
    "import gambar daripada"
   ],
   [
-   39.65,
-   40.66,
+   39.63,
+   40.64,
    "<b>SVG file</b> tadi,"
   ],
   [
-   40.68,
-   42.4,
+   40.66,
+   42.38,
    "dan akan keluar gambar tu"
   ],
   [
-   42.42,
-   43.16,
+   42.4,
+   43.13,
    "dekat sini."
   ],
   [
-   43.18,
-   45.36,
+   43.15,
+   45.33,
    "Dan lepas tu kita akan set"
   ],
   [
-   45.38,
-   46.52,
+   45.35,
+   46.49,
    "<b>parameter</b> machine,"
   ],
   [
-   46.54,
-   47.89,
+   46.51,
+   47.86,
    "power berapa."
   ],
   [
-   48.2,
-   49.44,
+   48.17,
+   49.41,
    "Kat sini saya menggunakan"
   ],
   [
-   49.46,
-   50.52,
+   49.43,
+   50.49,
    "<b>power 70</b>"
   ],
   [
-   50.54,
-   52.5,
+   50.51,
+   52.48,
    "dan <b>speed 400</b>."
   ],
   [
-   52.52,
+   52.5,
    54.24,
    "So lepas kita siap"
   ],
@@ -206,16 +206,16 @@
   ],
   [
    55.78,
-   57.8,
+   57.78,
    "kita akan menggunakan <b>F1</b>"
   ],
   [
-   57.82,
-   59.34,
+   57.8,
+   59.32,
    "untuk tujuan marking."
   ],
   [
-   59.36,
+   59.34,
    61.88,
    "Lepas tu kita akan jalan terus"
   ],
@@ -225,18 +225,18 @@
    "menggunakan <b>F2</b>."
   ],
   [
-   71.21,
-   74.88,
+   71.19,
+   74.86,
    "So, ini adalah hasil daripada"
   ],
   [
-   75.23,
-   78.83,
+   75.21,
+   78.81,
    "<b>laser engraving</b> tadi."
   ],
   [
-   83.93,
-   85.26,
+   83.9,
+   85.23,
    "Sekian, terima kasih."
   ]
  ]
