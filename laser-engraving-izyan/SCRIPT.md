@@ -1,6 +1,6 @@
 # Tutorial mesin laser engraving, Muhammad Izyan Safwan (TikTok 9:16)
 
-**Status:** PREVIEW (draft), belum render final  ·  **Panjang:** 1:29.6
+**Status:** FINAL, 60 fps  ·  **Panjang:** 1:29.6  ·  `final/TikTok_Laser_Engraving_Izyan_Safwan_FINAL_60fps.mp4` (H.264 High, CRF 17 max 16 Mbps, −14 LUFS)
 
 ## Sumber (folder Drive *UTEM 2*)
 - `IMG_6998.MOV`: satu take panjang 2:18 (intro → Illustrator → EzCad → laser → hasil)
