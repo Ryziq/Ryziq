@@ -13,7 +13,7 @@ matches the picture. All times below are IMG_6998 / IMG_1219 video times in seco
 FPS = 30
 MIC_OFFSET = 0.236
 
-NAME = "Muhammad Izzan Safwan"
+NAME = "Muhammad Izyan Safwan"
 CLASS = "3 BMIM S2K1"            # as heard in the intro ("3 BMIM S2K1") - check spelling
 COURSE_CODE = "BMIM3224"
 COURSE = "Surface Aesthetics of Machined Component"
@@ -49,7 +49,7 @@ SEGMENTS = [
 # (source words, video-time window, phrases)   - timed automatically against Whisper word timestamps.
 CAPTIONS = [
     ("mic", (0.0, 11.4), [
-        "Assalamualaikum,", "saya **Muhammad Izzan Safwan**", "dari **3 BMIM S2K1**.",
+        "Assalamualaikum,", "saya **Muhammad Izyan Safwan**", "dari **3 BMIM S2K1**.",
         "Hari ini saya nak explain", "cara-cara menggunakan", "**mesin laser engrave**."]),
     ("mic", (19.0, 41.2), [
         "So, mula-mula, first of all,", "kita pilih gambar", "dan masukkan ke dalam", "**Adobe Illustrator**",

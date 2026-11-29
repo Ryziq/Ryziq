@@ -1,4 +1,4 @@
-# Tutorial mesin laser engraving, Muhammad Izzan Safwan (TikTok 9:16)
+# Tutorial mesin laser engraving, Muhammad Izyan Safwan (TikTok 9:16)
 
 **Status:** PREVIEW (draft), belum render final  ·  **Panjang:** 1:29.6
 
@@ -27,7 +27,7 @@ Setiap potongan video dan audio diambil pada masa sumber yang **sama**, jadi sua
 | Masa | Teks |
 |---|---|
 | 0:03.0 | Assalamualaikum, |
-| 0:04.1 | saya **Muhammad Izzan Safwan** |
+| 0:04.1 | saya **Muhammad Izyan Safwan** |
 | 0:05.4 | dari **3 BMIM S2K1**. |
 | 0:08.0 | Hari ini saya nak explain |
 | 0:09.8 | cara-cara menggunakan |

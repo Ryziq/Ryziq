@@ -1,6 +1,6 @@
-# laser-engraving-izzan
+# laser-engraving-izyan
 
-Edit TikTok (9:16, ~1:30): tutorial mesin laser engraving oleh Muhammad Izzan Safwan. Suara asal dari `UTEM 2.m4a`
+Edit TikTok (9:16, ~1:30): tutorial mesin laser engraving oleh Muhammad Izyan Safwan. Suara asal dari `UTEM 2.m4a`
 diselaraskan dengan setiap babak, sari kata BM, motion graphics HyperFrames (gaya sama dengan `../laser-engraving-tiktok`).
 
 - Skrip, struktur, perkara untuk disemak: [`SCRIPT.md`](SCRIPT.md)
